@@ -543,21 +543,22 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
     padding:calc(var(--header-overlap) + 2vw) 0 0 var(--panel-inset);
   }
   .home-hero .bubble {
-    width:115%; margin:0; padding:3.5vw 18% 3.5vw 3vw;
+    width:94%; margin:0; padding:clamp(7px,2vw,14px);
     border-radius:clamp(12px,2.6vw,20px);
   }
-  .home-hero h1 { font-size:clamp(20px,5.55vw,39px); }
+  .home-hero h1 { font-size:clamp(1.0625rem,4.6vw,2rem); }
   .home-hero h1 span { white-space:nowrap; }
-  .home-hero .bubble p,.home-page #mood p,.home-blind p { font-size:clamp(.75rem,2.05vw,.9375rem); }
+  .home-hero .bubble p { font-size:clamp(.6875rem,1.85vw,.8125rem); }
+  .home-page #mood p,.home-blind p { font-size:clamp(.75rem,2.05vw,.9375rem); }
   .home-hero-art { width:100%; margin:0; }
   .home-hero-art img:first-child {
     aspect-ratio:1654 / 1535; object-fit:cover; object-position:center top;
     filter:drop-shadow(-1vw 0 #fffaf9) drop-shadow(0 -.6vw #fffaf9);
   }
   .home-hero .button,.home-page .home-hero .button:not(.light) {
-    padding:.45em .55em; min-height:32px; font-size:clamp(.6875rem,2.05vw,.875rem);
+    padding:.45em .4em; min-height:32px; font-size:clamp(.6875rem,2.05vw,.875rem);
   }
-  .home-hero-actions { gap:.5rem clamp(.6rem,2vw,1rem); }
+  .home-hero-actions { gap:.35rem clamp(.35rem,1.5vw,.65rem); }
   .home-page #mood { padding:8vw 12vw 6vw 5vw; }
   .home-page #mood h2,.home-page h2 { font-size:clamp(19px,4.35vw,30px); }
   .home-page #mood h2 { font-size:clamp(16px,4vw,28px); }
