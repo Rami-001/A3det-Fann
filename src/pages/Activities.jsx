@@ -1,3 +1,4 @@
+import { sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
 import '../styles/activities.css';
@@ -21,7 +22,7 @@ const steps = [
 ];
 
 function ActivityImage({ name, alt = '', eager = false }) {
-  return <img src={'/images/activities/originals/' + name + '.webp'} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
+  return <img src={sitePath('/images/activities/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
 function FramedPhoto({ name }) {

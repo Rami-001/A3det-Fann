@@ -1,3 +1,4 @@
+import { currentPage } from './sitePath';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Header, Footer } from './components/Layout';
@@ -7,5 +8,5 @@ import Workshops from './pages/Workshops';
 import './styles/site.css';
 
 const pages = { '/': HomePage, '/activities': Activities, '/workshops': Workshops };
-const Page = pages[location.pathname.replace(/\/$/, '') || '/'] || HomePage;
+const Page = pages[currentPage] || HomePage;
 createRoot(document.getElementById('root')).render(<><Header/><main><Page/></main><Footer/><dialog id="booking"><h3>Book a seat</h3><p>Online reservations are coming soon.</p><form method="dialog"><button>Close</button></form></dialog></>);

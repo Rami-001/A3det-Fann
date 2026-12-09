@@ -1,3 +1,4 @@
+import { sitePath, currentPage } from '../sitePath';
 import React, { useRef, useState } from 'react';
 
 const links = [
@@ -6,7 +7,7 @@ const links = [
 ];
 
 function Brand() {
-  return <a className="brand" href="/">{["/", "/activities", "/workshops"].includes(location.pathname.replace(/\/$/, "") || "/") ? <img src="/images/brand/logo.webp" alt="A3det Fann"/> : "A3det Fann"}</a>;
+  return <a className="brand" href={sitePath('/')}>{["/", "/activities", "/workshops"].includes(currentPage) ? <img src={sitePath('/images/brand/logo.webp')} alt="A3det Fann"/> : "A3det Fann"}</a>;
 }
 
 export function Header() {
@@ -18,8 +19,8 @@ export function Header() {
       toggle.current?.focus();
     }
   }
-  const link = ([label, url]) => <a key={label} href={url} onClick={() => setOpen(false)}
-    aria-current={location.pathname === url ? 'page' : undefined}>{label}</a>;
+  const link = ([label, url]) => <a key={label} href={sitePath(url)} onClick={() => setOpen(false)}
+    aria-current={currentPage === url ? 'page' : undefined}>{label}</a>;
   return <header className="site-header" data-open={open} onKeyDown={closeOnEscape}>
     <button className="menu-toggle" ref={toggle} aria-expanded={open}
       aria-controls="explore-links studio-links" onClick={() => setOpen(!open)}>Menu</button>
@@ -27,7 +28,7 @@ export function Header() {
     <nav id="explore-links" aria-label="Explore">{links.slice(0,4).map(link)}</nav>
     <div className="header-end">
       <nav id="studio-links" aria-label="Studio">{links.slice(4).map(link)}</nav>
-      <a className="button" href="/workshops#featured" onClick={() => setOpen(false)}>Book Now</a>
+      <a className="button" href={sitePath('/workshops#featured')} onClick={() => setOpen(false)}>Book Now</a>
     </div>
   </header>;
 }
@@ -54,7 +55,7 @@ export function Footer() {
     {footerGroups.map(([title, items]) => <div key={title}>
       <strong>{title}</strong>
       <ul>{items.map(([label, href]) => <li key={label}>
-        {href ? <a href={href}>{label}</a> : label}
+        {href ? <a href={sitePath(href)}>{label}</a> : label}
       </li>)}</ul>
     </div>)}
     <strong>Ready to make something?</strong>

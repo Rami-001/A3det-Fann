@@ -2,7 +2,7 @@
   "name": "a3det-fann",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "scripts": { "dev": "vite", "build": "vite build", "build:pages": "node scripts/build-pages.mjs", "preview": "vite preview" },
   "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
   "devDependencies": { "vite": "^7.0.0" }
 }

@@ -1,3 +1,4 @@
+import { sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
 import '../styles/workshops.css';
@@ -12,7 +13,7 @@ const upcoming = [
 const benefits = ['Basic Materials Included', 'Your Own Finished Piece', 'Guided Class with an Expert'];
 
 function WorkshopImage({ name, alt = '', eager = false }) {
-  return <img src={`/images/workshops/originals/${name}.webp`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
+  return <img src={sitePath(`/images/workshops/originals/${name}.webp`)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
 function bookSeat() {
