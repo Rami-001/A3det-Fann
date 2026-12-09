@@ -1,6 +1,6 @@
 import React from 'react';
-import Photo from '../components/Photo';
 import { Title } from '../components/Layout';
+import '../styles/activities.css';
 
 export const activities = [
   ['Mosaic Trays', 'Calm & Satisfying', 'Press colorful tiles into a tray you will actually use at home.'],
@@ -11,13 +11,80 @@ export const activities = [
   ['Mug Painting', 'Our Signature', 'Design the mug that gets your morning coffee.']
 ];
 
-export function ActivityPhoto({ index, className }) {
-  const label = activities[index][0];
-  return <Photo page="activities" name={label.toLowerCase().replaceAll(' ', '-')} label={label} className={className}/>;
+
+const cardImages = ['mosaic-trays', 'mini-canvas', 'clay-boxes', 'plate-painting', 'bead-coasters', 'mug-painting'];
+
+const steps = [
+  ['Pick a Project', 'Choose from the shelf. Not sure? We help you decide.'],
+  ['Sit and Create', 'Take your time, order a drink and make it yours.'],
+  ['Take It Home', 'Leave with your piece, or collect it once it is ready.'],
+];
+
+function ActivityImage({ name, alt = '', eager = false }) {
+  return <img src={'/images/activities/originals/' + name + '.webp'} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
+}
+
+function FramedPhoto({ name }) {
+  return <div className="activity-polaroid">
+    <div className="activity-photo-window"><ActivityImage name={name} eager/></div>
+  </div>;
+}
+
+function openBooking() {
+  document.getElementById('booking').showModal();
 }
 
 export default function Activities() {
-  return <><section className="hero activity-hero"><div className="stack"><ActivityPhoto index={0}/><ActivityPhoto index={2}/></div><div><h1>Activities<span>Menu</span></h1><p>Pick what you feel like making, grab a seat and we bring everything to your table.</p><a className="button" href="#menu">Book Table</a> <a className="button light" href="#menu">Take a Peek</a></div><div className="stack"><ActivityPhoto index={1}/><ActivityPhoto index={1}/></div></section>
-  <section id="menu" className="grid-paper"><Title top="Today’s" bottom="Menu"/><div className="cards">{activities.map(([name, tag, description], i) => <article key={name}><ActivityPhoto index={i}/><em>{tag}</em><h3>{name}</h3><p>{description}</p><button onClick={() => document.getElementById('booking').showModal()}>Book Activity</button></article>)}</div></section>
-  <section className="steps mint"><Title top="How it" bottom="Works"/><div>{[['Pick a Project','Choose from the shelf. Not sure? We help you decide.'],['Sit and Create','Take your time, order a drink and make it yours.'],['Take It Home','Leave with your piece, or collect it once it is ready.']].map(([title,copy],i)=><article key={title}><h3>{i+1}　{title}</h3><p>{copy}</p></article>)}</div></section></>;
+  return (
+    <div className="activities-page">
+      <section className="hero activity-hero">
+        <div className="activity-collage activity-collage-left" aria-hidden="true">
+          <FramedPhoto name="mosaic-polaroid"/>
+          <ActivityImage name="clay-boxes" eager/>
+        </div>
+        <div className="activity-intro">
+          <h1>Activities<span>Menu</span></h1>
+          <p>Pick what you feel like making, grab a seat and we bring everything to your table.</p>
+          <div className="activity-actions">
+            <button className="scalloped" onClick={openBooking}>Book Table</button>
+            <a className="button light" href="#menu">Take a Peek</a>
+          </div>
+        </div>
+        <div className="activity-collage activity-collage-right" aria-hidden="true">
+          <ActivityImage name="mini-canvas" eager/>
+          <FramedPhoto name="canvas-polaroid"/>
+        </div>
+      </section>
+
+      <section id="menu" className="grid-paper">
+        <Title top="Today’s" bottom="Menu"/>
+        <div className="cards">
+          {activities.map(([name, tag, description], index) => {
+            const [first, last] = name.split(' ');
+            return (
+              <article key={name}>
+                <ActivityImage name={cardImages[index]} alt={name}/>
+                <em>{tag}</em>
+                <h3><span>{first}</span> {last}</h3>
+                <p>{description}</p>
+                <button className="scalloped" onClick={openBooking}>Book Activity</button>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="steps mint">
+        <Title top="How it" bottom="Works"/>
+        <div>
+          {steps.map(([title, copy], index) => (
+            <article key={title}>
+              <h3><span>{index + 1}</span>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }

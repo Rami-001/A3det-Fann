@@ -1,17 +1,64 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 
 const links = [
   ['Activities', '/activities'], ['Workshops', '/workshops'], ['Café', '/#drinks'],
-  ['Shop', '/#mood'], ['Groups', '/#mood'], ['About', '/#board'], ['Contact', '/#footer']
+  ['Shop', '/#concept-shop'], ['Groups', '/#groups'], ['About', '/#about'], ['Contact', '/#footer']
 ];
 
-export function Header() {
-  const link = ([label, url]) => <a key={label} href={url} aria-current={location.pathname === url ? 'page' : undefined}>{label}</a>;
-  return <header><nav>{links.slice(0,4).map(link)}</nav><a className="brand" href="/">A3det Fann</a><nav>{links.slice(4).map(link)}<a className="button" href="/workshops#featured">Book Now</a></nav></header>;
+function Brand() {
+  return <a className="brand" href="/">{["/", "/activities", "/workshops"].includes(location.pathname.replace(/\/$/, "") || "/") ? <img src="/images/brand/logo.webp" alt="A3det Fann"/> : "A3det Fann"}</a>;
 }
 
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  function closeOnEscape(event) {
+    if (open && event.key === 'Escape') {
+      setOpen(false);
+      toggle.current?.focus();
+    }
+  }
+  const link = ([label, url]) => <a key={label} href={url} onClick={() => setOpen(false)}
+    aria-current={location.pathname === url ? 'page' : undefined}>{label}</a>;
+  return <header className="site-header" data-open={open} onKeyDown={closeOnEscape}>
+    <button className="menu-toggle" ref={toggle} aria-expanded={open}
+      aria-controls="explore-links studio-links" onClick={() => setOpen(!open)}>Menu</button>
+    <Brand/>
+    <nav id="explore-links" aria-label="Explore">{links.slice(0,4).map(link)}</nav>
+    <div className="header-end">
+      <nav id="studio-links" aria-label="Studio">{links.slice(4).map(link)}</nav>
+      <a className="button" href="/workshops#featured" onClick={() => setOpen(false)}>Book Now</a>
+    </div>
+  </header>;
+}
+
+const footerGroups = [
+  ['Visit', [
+    ['Activities', '/activities'], ['Workshops', '/workshops'],
+    ['Café', '/#drinks'], ['Groups & events', '/#groups'],
+  ]],
+  ['Shop', [
+    ['All products', '/#concept-shop'], ['Cart'], ['Order help'],
+  ]],
+  ['A3det Fann', [
+    ['About us', '/#about'], ['FAQ'], ['Contact'],
+  ]],
+];
+
 export function Footer() {
-  return <footer id="footer"><a className="brand" href="/">A3det Fann</a><div><strong>Visit</strong>{links.slice(0,3).map(([label,url]) => <a key={label} href={url}>{label}</a>)}</div><div><strong>Shop</strong><a href="/#mood">All products</a></div><div><strong>A3det Fann</strong><a href="/#board">About us</a></div><strong>Ready to make something?</strong></footer>;
+  return <footer id="footer">
+    <div className="footer-brand">
+      <Brand/>
+      <ul>{['Instagram', 'TikTok', 'WhatsApp'].map(name => <li key={name}>{name}</li>)}</ul>
+    </div>
+    {footerGroups.map(([title, items]) => <div key={title}>
+      <strong>{title}</strong>
+      <ul>{items.map(([label, href]) => <li key={label}>
+        {href ? <a href={href}>{label}</a> : label}
+      </li>)}</ul>
+    </div>)}
+    <strong>Ready to make something?</strong>
+  </footer>;
 }
 
 export function Title({ top, bottom }) {
