@@ -1,5 +1,11 @@
 * { box-sizing: border-box; }
 :root { --wine:#7f2e46; --teal:#106d6e; --sage:#95bea9; --pink:#ffb2ca; --cream:#fff5bc; --mint:#e6faf3; --header-overlap:2vw; --footer-overlap:3vw; }
+:root {
+  /* Keep desktop compositions fluid without letting a zoomed-out viewport enlarge the photos indefinitely. */
+  --content-unit:min(1vw,calc(.24rem + .56vw),.8rem);
+  --content-width:calc(100 * var(--content-unit));
+  --content-inset:max(0px,calc((100% - var(--content-width)) / 2));
+}
 body { margin:0; color:var(--wine); background:#fffbfa; font:clamp(15px,1.4vw,21px)/1.35 "Poppins",Arial,sans-serif; }
 header, footer, nav, .row { display:flex; align-items:center; gap:2vw; }
 header { position:relative; z-index:1; }
@@ -475,6 +481,28 @@ footer a { color:var(--wine); }
   .home-drinks-art img + img { width:55%; margin-left:-21%; }
   .home-page .home-drinks { padding-bottom:8vw; }
   .home-mug > div:last-child { width:40%; }
+}
+
+@media(min-width:701px) {
+  .home-page .home-hero,.home-page .home-blind { padding-inline:var(--content-inset); }
+  .home-hero .bubble {
+    margin-left:calc(3 * var(--content-unit));
+    padding-inline:calc(6.3 * var(--content-unit)) calc(5 * var(--content-unit));
+  }
+  .home-hero h1 { font-size:max(38px,calc(5.45 * var(--content-unit))); }
+  .home-page #mood { padding-inline:calc(var(--content-inset) + 5 * var(--content-unit)) calc(var(--content-inset) + 13 * var(--content-unit)); }
+  .home-page #mood .mood-next { right:calc(var(--content-inset) + 6 * var(--content-unit)); }
+  .home-page .mood-row { padding-inline:calc(var(--content-inset) + 9 * var(--content-unit)) calc(var(--content-inset) + 6 * var(--content-unit)); }
+  .home-page .mood-row:not([open]) img { left:calc(var(--content-inset) + 38 * var(--content-unit)); width:calc(46 * var(--content-unit)); }
+  .home-page .mood-row:nth-child(4):not([open]) img { left:calc(var(--content-inset) + 36 * var(--content-unit)); width:calc(49 * var(--content-unit)); }
+  .home-gallery { width:min(100%,var(--content-width)); margin-inline:auto; }
+  .home-page .home-drinks,.home-page .home-mug,.home-page #board {
+    padding-inline:calc(var(--content-inset) + 5 * var(--content-unit));
+  }
+  .home-workshops .cards { width:calc(80 * var(--content-unit)); }
+  .home-blind > div { padding-inline:min(13vw,10rem) min(5vw,4rem); }
+  .home-page .home-blind { min-height:min(49vw,40rem); }
+  .home-board { grid-template-rows:repeat(7,min(4.8vw,3.85rem)); }
 }
 
 :where(a,button,summary):focus-visible { outline:3px solid var(--teal); outline-offset:3px; }

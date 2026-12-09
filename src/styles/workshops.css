@@ -95,6 +95,16 @@ main > .workshops-page { padding:0; }
 #root:has(.workshops-page) > footer { margin-top:-4vw; border-radius:8vw 8vw 0 0; }
 #root:has(.workshops-page) > footer strong { color:var(--teal); }
 
+@media(min-width:701px) {
+  .workshops-page .workshops-hero { padding-inline:var(--content-inset); min-height:min(48vw,39rem); }
+  .workshops-hero-art { min-height:min(38vw,31rem); }
+  .workshops-intro { padding:min(7.5vw,6rem) min(5vw,4rem) min(5vw,4rem) min(7.55vw,6rem); }
+  .workshops-intro h1 { font-size:max(42px,calc(6.35 * var(--content-unit))); }
+  .workshop-feature { padding-inline:calc(var(--content-inset) + min(4.8vw,3.85rem)); }
+  .workshop-feature-copy h2 { padding-inline:min(4.8vw,3.85rem); font-size:clamp(30px,4.35vw,58px); }
+  .workshop-row { grid-template-columns:calc(13 * var(--content-unit)) minmax(0,1fr) auto; }
+}
+
 @media(max-width:700px) {
   .workshops-page .workshops-hero { grid-template-columns:1fr; padding:2rem 0 1rem; }
   .workshops-intro { padding:2.5rem 8vw; margin-right:7vw; }

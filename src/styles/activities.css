@@ -100,6 +100,16 @@ main > .activities-page { padding:0; }
 #root:has(.activities-page) > footer { margin-top:-4vw; border-radius:8vw 8vw 0 0; }
 #root:has(.activities-page) > footer strong { color:var(--teal); }
 
+@media(min-width:701px) {
+  .activity-collage-left { width:calc(22 * var(--content-unit)); left:calc(var(--content-inset) + 7.6 * var(--content-unit)); }
+  .activity-collage-right { width:calc(19 * var(--content-unit)); right:calc(var(--content-inset) + 8.4 * var(--content-unit)); }
+  .activity-intro { width:calc(42 * var(--content-unit)); }
+  .activity-intro h1 { font-size:calc(6.35 * var(--content-unit)); }
+  .activity-intro p { font-size:max(.9375rem,calc(1.4 * var(--content-unit))); }
+  .activities-page .activity-hero { min-height:min(47vw,38rem); padding-block:min(14vw,11.2rem) min(7vw,5.6rem); }
+  .activities-page #menu .cards { width:min(92%,max(calc(70.6 * var(--content-unit)),52rem)); }
+}
+
 @media(max-width:54rem) {
   .activities-page #menu article:nth-child(n) { transform:none; }
 }
