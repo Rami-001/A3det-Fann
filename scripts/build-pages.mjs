@@ -5,7 +5,7 @@ import { build } from 'vite';
 const base = process.argv[2] || '/';
 await build({ base, build: { copyPublicDir: false } });
 
-for (const route of ['activities', 'workshops']) {
+for (const route of ['activities', 'workshops', 'cafe', 'shop', 'groups', 'about']) {
   await mkdir(`dist/${route}`, { recursive: true });
   await copyFile('dist/index.html', `dist/${route}/index.html`);
 }
@@ -15,6 +15,7 @@ const images = [
   'brand/logo.webp', 'activities/originals', 'activities/mint-waves.webp',
   'home/originals', 'home/scalloped-backing.webp', 'shared/gallery-button.svg',
   'workshops/originals', 'workshops/scalloped-frame.svg',
+  'shared/patterns', 'shared/paper-edge.webp', 'cafe', 'shop', 'groups', 'about',
 ];
 for (const image of images) {
   await cp(`public/images/${image}`, `dist/images/${image}`, { recursive: true });

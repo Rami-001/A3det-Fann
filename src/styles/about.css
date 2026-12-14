@@ -1,0 +1,87 @@
+/* About page ("Get to Know Us"). Shared patterns and hover effects live in shared-ui.css. */
+main > .about-page { padding: 0; }
+.about-page { overflow: clip; }
+.about-page > section { position: relative; padding: 0; }
+
+/* Hero */
+.about-hero { z-index: 1; overflow: hidden; background: #dff3ec; }
+.about-hero-inner { position: relative; display: grid; align-items: start; max-width: 1512px; margin: auto; }
+.about-intro { position: relative; padding: calc(var(--header-overlap) + clamp(104px, 11vw, 178px)) clamp(20px, 8vw, 121px) 40px; }
+.about-intro h1 { margin: 0; }
+.about-intro p { max-width: 443px; margin: 20px 0 0; color: var(--teal); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.3; }
+.about-badge { position: absolute; left: clamp(8px, 1vw, 15px); top: calc(var(--header-overlap) + clamp(10px, 3vw, 46px)); width: clamp(84px, 10.6vw, 160px); transform: rotate(-8deg); }
+.about-toy { display: none; position: absolute; right: 4%; top: 58%; width: clamp(120px, 14.3vw, 216px); }
+.about-hero-photo { position: relative; display: block; width: min(92%, 560px); height: auto; margin: 0 auto; }
+
+/* Story */
+.about-page .about-story { z-index: 2; display: flow-root; background: #ffe3ea; }
+.about-story-inner {
+  position: relative; display: grid; align-items: center; gap: 40px;
+  max-width: 1330px; margin: auto; padding: clamp(48px, 5vw, 80px) clamp(16px, 4vw, 40px);
+}
+.about-prints { position: relative; width: 100%; max-width: 620px; margin: auto; }
+.about-print { margin: 0; padding: 3.2% 3.2% 16%; background: white; box-shadow: var(--shadow-card); }
+.about-print img { display: block; width: 100%; height: auto; object-fit: cover; }
+.about-print.is-room { width: 62%; }
+.about-print.is-room img { aspect-ratio: 395 / 423; }
+.about-print.is-girls { position: absolute; right: 2%; top: 37%; width: 43%; }
+.about-print.is-girls img { aspect-ratio: 262 / 255; }
+.about-story-card { position: relative; }
+.about-story-card::before {
+  content: ""; position: absolute; z-index: 1; top: -20px; left: 50%; translate: -50% 0; rotate: -2deg;
+  width: 142px; height: 46px; background: #9ac6aecc;
+}
+.about-story-card > div { padding: clamp(36px, 3.8vw, 56px) clamp(22px, 3.8vw, 58px); border-radius: 34px; background: #fffcfa; text-align: center; box-shadow: var(--shadow-card); }
+.about-story-card h2 { margin: 0; font-size: clamp(38px, 3.85vw, 58px); }
+.about-story-card h2 span { display: inline; }
+.about-story-card p { margin: 20px 0 0; font-size: clamp(16px, 1.55vw, 23px); line-height: 1.6; }
+.about-story-card .about-lead { margin-top: clamp(22px, 3vw, 46px); color: var(--teal); font-weight: 700; font-style: italic; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.25; }
+
+/* Mission and vision */
+.about-strip { height: 54px; background: center / auto 54px repeat-x; }
+.about-values { display: grid; }
+.about-mission, .about-vision { position: relative; padding: clamp(60px, 10.5vw, 160px) 20px; }
+.about-mission { background: var(--cream); }
+.about-vision { background: #ffe3ea; }
+.about-value {
+  position: relative; width: 100%; max-width: 479px; margin: auto;
+  padding: clamp(28px, 2.8vw, 42px) clamp(24px, 3.5vw, 53px); border-radius: 24px; background: #fffcfa; box-shadow: var(--shadow-card);
+}
+.about-value h2 { margin: 0; text-align: left; font-size: clamp(32px, 2.9vw, 44px); }
+.about-value p { margin: 12px 0 0; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.55; }
+.about-mission :is(h2, p) { color: var(--teal); }
+.about-vision :is(h2, p) { color: var(--wine); }
+
+/* What we offer */
+.about-page .about-offer {
+  margin-top: -11px; padding: clamp(60px, 5vw, 76px) clamp(16px, 4vw, 40px) calc(var(--footer-overlap) + clamp(60px, 7vw, 110px));
+  background: #dff3ec;
+}
+.about-offer h2, .about-offer ul { position: relative; }
+.about-offer ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); max-width: 1330px; margin: clamp(28px, 2.3vw, 34px) auto 0; padding: 0; list-style: none; }
+.about-offer li { display: flex; justify-content: center; }
+.about-offer-badge { position: relative; width: 100%; max-width: 288px; aspect-ratio: 1; transition: transform .5s var(--ease-pop); }
+.about-offer-badge:hover { transform: translateY(-8px) scale(1.04); }
+.about-offer-badge img { position: absolute; }
+.about-offer-badge img:first-child { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 10px #331a1a14); }
+.about-offer-badge img.spin-slow { left: 7.3%; top: 7.3%; width: 85.8%; }
+.about-offer-badge span {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16%; text-align: center;
+  font-family: "Rowdies", "Arial Black", sans-serif; font-weight: 700; font-size: clamp(18px, 2.1vw, 31px); line-height: 1.1;
+}
+
+@media (min-width: 40rem) {
+  .about-toy { display: block; }
+}
+@media (min-width: 48rem) {
+  .about-values { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .about-hero-inner { grid-template-columns: 1fr minmax(0, 746px); height: clamp(500px, 47.4vw, 716px); }
+  .about-intro { padding-bottom: clamp(100px, 13vw, 200px); }
+  .about-toy { right: -6%; top: 54%; }
+  .about-hero-photo { width: calc(100% + 20px); max-width: none; margin: 18px 0 0 auto; }
+  .about-story-inner { grid-template-columns: minmax(0, 620px) minmax(0, 680px); align-items: start; justify-content: space-between; margin-top: calc(-1 * clamp(100px, 10.4vw, 158px)); padding-top: 0; padding-bottom: 90px; }
+  .about-prints { margin-top: 19px; padding-bottom: 100px; }
+  .about-offer ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

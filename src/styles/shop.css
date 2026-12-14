@@ -1,0 +1,86 @@
+/* Shop page ("Our Shop"). Shared patterns and hover effects live in shared-ui.css. */
+main > .shop-page { padding: 0; }
+.shop-page { overflow: clip; }
+.shop-page > section { position: relative; padding: 0; }
+
+/* Hero */
+.shop-hero { z-index: 2; overflow: hidden; background: var(--cream); text-align: center; }
+.shop-hero h1 { position: relative; z-index: 2; margin: 0; padding-top: calc(var(--header-overlap) + clamp(36px, 8.2vw, 124px)); }
+.shop-hero-art { width: 160%; margin: 0 0 0 -30%; }
+.shop-hero-art img:first-child { transition: transform .7s ease; }
+.shop-hero-art:hover img:first-child { transform: translateY(-8px); }
+
+/* Featured pin board */
+.shop-page .shop-featured {
+  z-index: 1; margin-bottom: -48px;
+  padding: clamp(40px, 3.5vw, 53px) clamp(16px, 4vw, 40px) clamp(90px, 8vw, 130px);
+  background: #ffe3ea;
+}
+.shop-featured h2, .shop-board, .shop-board-list { position: relative; }
+.shop-board { display: none; width: 100%; max-width: 1184px; margin: clamp(14px, 1.2vw, 18px) auto 0; }
+.shop-board-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px;
+  max-width: 640px; margin: 24px auto 0; padding: 44px 20px 24px; list-style: none;
+  border: 4px solid var(--teal); border-radius: 40px;
+  background-color: #ffe3ea;
+  background-image: linear-gradient(90deg, #f8bcd7d9 3px, transparent 0), linear-gradient(#f8bcd7d9 3px, transparent 0);
+  background-size: 35px 35px;
+}
+
+/* Product card */
+.shop-page .product {
+  display: flex; flex-direction: column; height: 100%; padding: 10px; text-align: left;
+  border-radius: clamp(22px, 2vw, 30px); background: white; box-shadow: 0 3px 12px #00000014;
+  transition: box-shadow .3s ease;
+}
+.shop-page .product:hover { box-shadow: var(--shadow-card-lg); }
+.product-photo { position: relative; aspect-ratio: 229 / 159; border-radius: clamp(16px, 1.5vw, 23px); }
+.product-photo img {
+  position: absolute; bottom: 3%; left: 50%; height: 142%; width: auto; max-width: none;
+  translate: -50% 0; object-fit: contain;
+}
+.product-photo img.is-big { height: 175%; }
+.product h3 {
+  width: min-content; margin: 8px 0 0; padding-inline: clamp(6px, 1vw, 16px);
+  font-family: "Poppins", Arial, sans-serif; font-size: clamp(18px, 1.75vw, 26px); line-height: .9; color: var(--teal);
+}
+.product.is-featured h3 { width: auto; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.1; }
+.product-price {
+  margin: 0; padding-inline: clamp(6px, 1vw, 16px);
+  font-family: "Rowdies", "Arial Black", sans-serif; font-weight: 700; font-size: clamp(24px, 2.2vw, 33px); line-height: 1.1;
+}
+.product-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+.product .quantity { height: clamp(32px, 2.6vw, 38px); }
+.product .button { padding: .5em 1.4em; font-size: clamp(14px, 1.1vw, 17px); white-space: nowrap; }
+
+/* All products */
+.shop-page .shop-products {
+  padding: clamp(110px, 9.5vw, 144px) clamp(16px, 4vw, 40px) calc(var(--footer-overlap) + clamp(80px, 9vw, 140px));
+  background: #fffade;
+}
+.shop-products-upper { position: absolute; inset: 0 0 52%; background: #eefbf6; }
+.shop-tabs, .shop-grid { position: relative; }
+.shop-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 1.4vw, 22px); }
+.shop-tabs .pill {
+  width: clamp(132px, 15.2vw, 229px); min-height: clamp(44px, 4.2vw, 63px);
+  border-radius: 16px; font-size: clamp(16px, 1.6vw, 24px);
+}
+.shop-tabs .tab-snowglobes { background: var(--sage); color: var(--teal); }
+.shop-tabs .tab-coasters { background: var(--pink); color: var(--wine); }
+.shop-tabs .tab-mugs { background: var(--cream); color: var(--teal); }
+.shop-tabs .tab-blankets { background: #ffdce5; color: var(--wine); }
+.shop-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(64px, 7vw, 105px) clamp(12px, 1.8vw, 26px);
+  max-width: 1330px; margin: clamp(56px, 6vw, 90px) auto 0; padding: 0; list-style: none;
+}
+.shop-grid li { border-radius: 30px; }
+
+@media (min-width: 40rem) {
+  .shop-hero-art { width: 100%; max-width: 1512px; margin: clamp(-150px, -10vw, 0px) auto 0; }
+  .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .shop-board { display: block; }
+  .shop-board-list { display: none; }
+  .shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

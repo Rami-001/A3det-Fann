@@ -1,0 +1,155 @@
+/* ------------------------------------------------------------------
+   Shared UI for every page: background patterns, section edges,
+   hover effects, scroll reveal, quantity picker and pop-up notices.
+   Colours come from the tokens in site.css (--wine, --teal, --sage…).
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Pattern scale: Figma size on desktop, smaller on tablets and phones */
+  --ps: 1;
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --shadow-card: 0 8px 20px #331a1a29;
+  --shadow-card-lg: 0 18px 36px #331a1a38;
+}
+@media (max-width: 64rem) { :root { --ps: .8; } }
+@media (max-width: 40rem) { :root { --ps: .6; } }
+
+/* Background patterns: put <div class="pat pat-…" style="--c: colour"> inside a positioned section */
+.pat { position: absolute; inset: 0; pointer-events: none; }
+.pat-waves-v {
+  background: var(--c);
+  mask: url('/images/shared/patterns/waves-v.svg') 0 0 / calc(124px * var(--ps)) calc(192px * var(--ps)) repeat;
+}
+.pat-waves-h {
+  background: var(--c);
+  mask: url('/images/shared/patterns/waves-h.svg') 0 0 / calc(330px * var(--ps)) calc(124px * var(--ps)) repeat;
+}
+.pat-checker {
+  --cell: calc(var(--size, 126px) * var(--ps));
+  background: repeating-conic-gradient(var(--c) 0 25%, transparent 0 50%) 0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+.pat-gingham {
+  --g: calc(124px * var(--ps));
+  background:
+    linear-gradient(90deg, var(--c) 50%, transparent 0) 0 0 / var(--g) 100%,
+    linear-gradient(var(--c) 50%, transparent 0) 0 0 / 100% var(--g);
+}
+.pat-grid {
+  --g: calc(44px * max(var(--ps), .8));
+  background:
+    linear-gradient(90deg, var(--c) 3px, transparent 0) calc(var(--g) / 2) 0 / var(--g) var(--g),
+    linear-gradient(var(--c) 3px, transparent 0) 0 calc(var(--g) / 2) / var(--g) var(--g);
+}
+
+/* Art board (components/Art.jsx): a Figma composition that scales as one picture */
+.art { position: relative; }
+
+/* Section edges: wavy or scalloped tops and bottoms */
+.edge-wave-top {
+  --eh: calc(48px * max(var(--ps), .7));
+  mask: url('/images/shared/patterns/edge-wave.svg') 0 0 / calc(480px * var(--ps)) var(--eh) repeat-x,
+    linear-gradient(#000 0 0) 0 calc(var(--eh) - 1px) / 100% 100% no-repeat;
+}
+.edge-wave-bottom {
+  --eh: calc(48px * max(var(--ps), .7));
+  mask: url('/images/shared/patterns/edge-wave-b.svg') 0 100% / calc(480px * var(--ps)) var(--eh) repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--eh) + 1px) no-repeat;
+}
+.edge-scallop-top {
+  mask: url('/images/shared/patterns/edge-scallop.svg') 0 0 / 30px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+}
+
+/* Hover effects */
+.hover-lift { transition: transform .35s var(--ease-pop), box-shadow .3s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-lg); }
+
+/* Tilted photos and cards straighten on hover. Set the resting tilt with style="--r: -4deg" */
+.hover-straighten { transform: rotate(var(--r, 0deg)); transition: transform .45s var(--ease-pop); }
+.hover-straighten:hover { transform: rotate(0deg) scale(1.05); z-index: 5; }
+
+/* An image inside a hovered card jumps a little */
+.pop-img { transition: transform .45s var(--ease-pop); }
+:is(.hover-lift, .pop-parent):hover .pop-img { transform: translateY(-8px) rotate(-3deg) scale(1.06); }
+
+/* Scalloped circles turn slowly on hover */
+.spin-slow { transition: transform .9s var(--ease-pop); }
+:is(.hover-lift, .pop-parent):hover .spin-slow, .spin-slow:hover { transform: rotate(18deg) scale(1.04); }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.bob { animation: bob 5s ease-in-out infinite; }
+.bob-late { animation-delay: -2.5s; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--r, 0deg)); }
+  25% { transform: rotate(calc(var(--r, 0deg) - 4deg)); }
+  75% { transform: rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+.hover-wiggle:hover { animation: wiggle .5s ease-in-out; }
+
+/* The scalloped .button from site.css: a little bounce on hover */
+.button { transition: transform .3s var(--ease-pop), filter .2s ease; }
+.button:hover { transform: translateY(-3px) rotate(-2deg) scale(1.05); filter: brightness(1.05); text-decoration: none; }
+.button:active { transform: translateY(1px) scale(.97); }
+
+/* Header links: underline grows from the centre */
+.site-header nav a { position: relative; }
+.site-header nav a::after {
+  content: ""; position: absolute; left: 50%; bottom: -.35em; width: 0; height: 3px; border-radius: 3px;
+  background: var(--pink); transition: width .3s var(--ease-pop), left .3s var(--ease-pop);
+}
+.site-header nav a:hover { text-decoration: none; }
+.site-header nav a:hover::after { left: 15%; width: 70%; }
+
+/* Pills used for tabs and choices */
+.pill {
+  min-height: 44px; padding: .55em 1.4em; border-radius: 1em; font-weight: 700;
+  transition: transform .25s var(--ease-pop), box-shadow .2s ease;
+}
+.pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.pill[aria-pressed=true], .pill[aria-selected=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; }
+
+/* Quantity picker ( - 1 + ) */
+.quantity {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 122px; height: clamp(34px, 2.9vw, 44px); padding: 0 4px;
+  border: 2px solid var(--teal); border-radius: 17px; color: var(--wine);
+}
+.quantity button {
+  display: grid; place-items: center; width: 36px; height: 100%; min-height: 0; padding: 0;
+  background: transparent; color: var(--wine); border-radius: 50%; font-size: 1.3rem; line-height: 1;
+}
+.quantity button:hover:not(:disabled) { background: #ffe3ea; }
+.quantity button:disabled { opacity: .4; cursor: not-allowed; }
+.quantity span { font-size: clamp(18px, 1.6vw, 24px); }
+
+/* Pop-up notice at the bottom of the screen */
+.notice {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 60; width: max-content; max-width: 90vw;
+  margin: 0; padding: .75em 1.5em; border-radius: 2em; background: var(--teal); color: white;
+  font-weight: 700; font-size: 15px; text-align: center; box-shadow: var(--shadow-card-lg);
+  translate: -50% 0; animation: notice-in .35s var(--ease-pop);
+}
+@keyframes notice-in { from { opacity: 0; transform: translateY(20px); } }
+
+/* Text fields */
+.field {
+  display: block; width: 100%; min-height: 56px; padding: .9em 1.25em; border: 2px solid transparent;
+  border-radius: 2em; background: white; color: var(--teal); font: inherit; font-size: clamp(14px, 1vw, 16px);
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field::placeholder { color: inherit; opacity: .75; }
+.field:hover { border-color: #106d6e40; }
+.field:focus { border-color: var(--teal); box-shadow: 0 0 0 4px #106d6e1f; }
+
+/* Sections fade in as they scroll into view (see reveal.js) */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s var(--ease-pop); }
+.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; }
+}
