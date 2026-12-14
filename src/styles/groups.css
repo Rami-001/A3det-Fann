@@ -1,0 +1,88 @@
+/* Groups page ("Find your People"). Shared patterns and hover effects live in shared-ui.css. */
+main > .groups-page { padding: 0; }
+.groups-page { overflow: clip; }
+.groups-page > section { position: relative; padding: 0; }
+
+/* Hero */
+.groups-hero { z-index: 1; overflow: hidden; background: #ffe7ed; }
+.groups-hero-photos { display: none; }
+.groups-intro {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--header-overlap) + clamp(40px, 13.8vw, 209px)) clamp(16px, 4vw, 40px) clamp(90px, 11vw, 170px);
+}
+.groups-intro h1 { margin: 0; }
+.groups-intro p { max-width: 520px; margin: 20px 0 0; color: var(--teal); font-size: clamp(16px, 1.25vw, 19px); }
+.groups-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
+.groups-actions .button { font-size: clamp(16px, 1.45vw, 21px); }
+.groups-actions .button.light { color: var(--wine); }
+.groups-phone-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(100%, 360px); margin-top: 40px; }
+.groups-phone-photos img { width: 100%; height: auto; }
+
+/* Pick your community */
+.groups-page .groups-communities {
+  z-index: 2; margin-top: -60px;
+  padding: clamp(80px, 9vw, 140px) clamp(16px, 4vw, 40px) clamp(90px, 8vw, 130px);
+  background: #eefbf6;
+}
+.groups-communities h2, .groups-communities ul { position: relative; }
+.groups-communities ul {
+  display: grid; gap: clamp(40px, 3vw, 44px) 24px; max-width: 1330px; margin: clamp(30px, 2.5vw, 36px) auto 0; padding: 0; list-style: none;
+}
+.groups-page .group-card {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px;
+  border-radius: clamp(24px, 2.3vw, 34px); text-align: center;
+}
+.group-card > img { position: relative; z-index: 2; width: clamp(150px, 15.5vw, 234px); flex-shrink: 0; filter: drop-shadow(0 4px 8px #0000001f); }
+.group-card > div { position: relative; width: 100%; padding: 20px 24px 48px; border-radius: 28px; background: #fffcfa; }
+.group-card h3 { margin: 0; color: var(--wine); font-size: clamp(23px, 2.1vw, 32px); line-height: 1.1; }
+.group-card p { margin: 8px 0 0; font-size: clamp(13.5px, 1vw, 15px); line-height: 1.4; }
+.group-card .button {
+  position: absolute; bottom: calc(-1 * clamp(22px, 2vw, 30px)); left: 50%; translate: -50% 0;
+  font-size: clamp(16px, 1.45vw, 21px); white-space: nowrap;
+}
+
+/* Create your own group */
+.groups-page .groups-create { padding: clamp(50px, 8vw, 120px) clamp(16px, 4vw, 40px) calc(var(--footer-overlap) + clamp(60px, 7vw, 100px)); background: #dff3ec; }
+.groups-create-lower { position: absolute; inset: clamp(560px, 48%, 760px) 0 0; background: var(--cream); }
+.groups-create-head { position: relative; display: grid; align-items: center; gap: 24px; max-width: 1330px; margin: 0 auto 30px; }
+.groups-print { display: none; width: 100%; max-width: 300px; height: auto; margin: auto; padding: 5% 5% 22%; background: white; box-shadow: var(--shadow-card); }
+.groups-note { position: relative; width: 100%; max-width: 751px; margin: auto; }
+.groups-note::before {
+  content: ""; position: absolute; z-index: 1; top: -16px; left: 50%; translate: -50% 0;
+  width: 160px; height: 38px; background: #f5c2d9e6;
+}
+.groups-note > div { padding: clamp(40px, 5vw, 70px) 24px; border-radius: 30px; background: #fffcfa; text-align: center; box-shadow: var(--shadow-card); }
+.groups-note h2 { margin: 0; font-size: clamp(28px, 3.2vw, 48px); }
+.groups-note p { margin: 24px 0 0; color: var(--teal); font-size: clamp(20px, 1.85vw, 28px); }
+
+.groups-form { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 780px; margin: 0 auto; }
+.groups-form-card {
+  display: flex; flex-direction: column; gap: 16px; width: 100%; margin: 0;
+  padding: clamp(22px, 2vw, 28px) clamp(18px, 3.7vw, 56px); border: 0; border-radius: 34px;
+  background: #ffdce5; box-shadow: var(--shadow-card);
+}
+.groups-form label, .groups-form legend { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; font-weight: 700; font-size: 17px; }
+.groups-form label .field { margin-left: -20px; width: calc(100% + 20px); font-weight: 400; }
+.groups-form legend { float: left; width: 100%; margin-bottom: 12px; }
+.groups-circles { clear: both; display: flex; flex-wrap: wrap; gap: 12px; }
+.groups-circles .pill { border-radius: 2em; font-size: 14.5px; }
+.groups-circles .circle-white { background: white; color: var(--wine); }
+.groups-circles .circle-yellow { background: #f6efbd; color: var(--wine); }
+.groups-circles .circle-sage { background: var(--sage); color: var(--teal); }
+.groups-circles .pill[aria-pressed=true] { background: var(--teal); color: white; box-shadow: var(--shadow-card); }
+.groups-form > .button { margin-top: 8px; font-size: clamp(17px, 1.45vw, 21px); }
+
+@media (min-width: 40rem) {
+  .groups-page .group-card { flex-direction: row; gap: 0; padding: clamp(18px, 1.8vw, 27px); text-align: left; }
+  .group-card > div { margin-left: calc(-1 * clamp(60px, 10.5vw, 158px)); padding: 20px 16px 48px clamp(76px, 11.6vw, 176px); }
+  .group-card .button { left: auto; right: 0; translate: none; }
+}
+@media (min-width: 48rem) {
+  .groups-create-head { grid-template-columns: 1fr 2.6fr 1fr; }
+  .groups-print { display: block; }
+}
+@media (min-width: 64rem) {
+  .groups-hero .groups-hero-photos { display: block; position: absolute; inset: var(--header-overlap) 0 auto; width: 100%; max-width: 1512px; margin: auto; }
+  .groups-phone-photos { display: none; }
+  .groups-communities ul { grid-template-columns: 1fr 1fr; }
+}

@@ -2,12 +2,12 @@ import { sitePath, currentPage } from '../sitePath';
 import React, { useRef, useState } from 'react';
 
 const links = [
-  ['Activities', '/activities'], ['Workshops', '/workshops'], ['Café', '/#drinks'],
-  ['Shop', '/#concept-shop'], ['Groups', '/#groups'], ['About', '/#about'], ['Contact', '/#footer']
+  ['Activities', '/activities'], ['Workshops', '/workshops'], ['Café', '/cafe'],
+  ['Shop', '/shop'], ['Groups', '/groups'], ['About', '/about'], ['Contact', '/#footer']
 ];
 
 function Brand() {
-  return <a className="brand" href={sitePath('/')}>{["/", "/activities", "/workshops"].includes(currentPage) ? <img src={sitePath('/images/brand/logo.webp')} alt="A3det Fann"/> : "A3det Fann"}</a>;
+  return <a className="brand" href={sitePath('/')}>{["/", "/activities", "/workshops", "/cafe", "/shop", "/groups", "/about"].includes(currentPage) ? <img src={sitePath('/images/brand/logo.webp')} alt="A3det Fann"/> : "A3det Fann"}</a>;
 }
 
 export function Header() {
@@ -36,13 +36,13 @@ export function Header() {
 const footerGroups = [
   ['Visit', [
     ['Activities', '/activities'], ['Workshops', '/workshops'],
-    ['Café', '/#drinks'], ['Groups & events', '/#groups'],
+    ['Café', '/cafe'], ['Groups & events', '/groups'],
   ]],
   ['Shop', [
-    ['All products', '/#concept-shop'], ['Cart'], ['Order help'],
+    ['All products', '/shop'], ['Cart'], ['Order help'],
   ]],
   ['A3det Fann', [
-    ['About us', '/#about'], ['FAQ'], ['Contact'],
+    ['About us', '/about'], ['FAQ'], ['Contact'],
   ]],
 ];
 
