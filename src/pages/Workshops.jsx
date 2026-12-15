@@ -59,7 +59,7 @@ export default function Workshops() {
             <div className="workshop-row-actions">
               <button className="workshop-scalloped" onClick={bookSeat}>Book Seat</button>
               <details>
-                <summary>Take a Peek</summary>
+                <summary>More Info</summary>
                 <p>{name} workshop</p>
               </details>
             </div>

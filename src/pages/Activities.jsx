@@ -44,11 +44,11 @@ export default function Activities() {
           <ActivityImage name="clay-boxes" eager/>
         </div>
         <div className="activity-intro">
-          <h1>Activities<span>Menu</span></h1>
+          <h1>Activities<span>to Try</span></h1>
           <p>Pick what you feel like making, grab a seat and we bring everything to your table.</p>
           <div className="activity-actions">
             <button className="scalloped" onClick={openBooking}>Book Table</button>
-            <a className="button light" href="#menu">Take a Peek</a>
+            <a className="button light" href="#how">How it Works</a>
           </div>
         </div>
         <div className="activity-collage activity-collage-right" aria-hidden="true">
@@ -75,7 +75,7 @@ export default function Activities() {
         </div>
       </section>
 
-      <section className="steps mint">
+      <section id="how" className="steps mint">
         <Title top="How it" bottom="Works"/>
         <div>
           {steps.map(([title, copy], index) => (
