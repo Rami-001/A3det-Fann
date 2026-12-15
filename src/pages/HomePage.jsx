@@ -18,8 +18,8 @@ const board = [
   ['review-thanks', 'Guest thanks the studio and says they will be back'],
 ];
 
-function HomeImage({ name, alt, eager = false, className, width, height }) {
-  return <img className={className} width={width} height={height} src={sitePath('/images/home/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
+function HomeImage({ name, alt, eager = false, className, width, height, ...rest }) {
+  return <img {...rest} className={className} width={width} height={height} src={sitePath('/images/home/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
 export default function HomePage() {
@@ -41,21 +41,24 @@ return <div className="home-page"><section id="about" className="hero pink split
     <a className="mood-next" href={sitePath('/activities')} aria-label="Explore walk-in activities"></a>
   </section>
   <div className="home-mood-rows">{['Workshops','Café','Concept Shop','Groups'].map((name,i)=><details className="mood-row" key={name} id={i === 2 ? 'concept-shop' : i === 3 ? 'groups' : undefined}><summary><span>{name}</span>
-    {i === 0 && <HomeImage name="workshops-row" alt="Guests with their workshop creations"/>}
-    {i === 1 && <HomeImage name="cafe-row" alt="Hot and iced drinks from the café"/>}
-    {i === 2 && <HomeImage name="shop" alt="Decorative mugs, lamps and a beaded heart"/>}
-    {i === 3 && <HomeImage name="groups" alt="Guests at a craft table"/>}</summary><a href={sitePath(['/workshops','/cafe','/shop','/groups'][i])}>Explore {name}</a></details>)}</div>
+    {i === 0 && <HomeImage data-reveal name="workshops-row" alt="Guests with their workshop creations"/>}
+    {i === 1 && <HomeImage data-reveal name="cafe-row" alt="Hot and iced drinks from the café"/>}
+    {i === 2 && <HomeImage data-reveal name="shop" alt="Decorative mugs, lamps and a beaded heart"/>}
+    {i === 3 && <HomeImage data-reveal name="groups" alt="Guests at a craft table"/>}</summary><a href={sitePath(['/workshops','/cafe','/shop','/groups'][i])}>Explore {name}</a></details>)}</div>
   <section className="grid-paper home-gallery-section">
     <Title top="Our" bottom="Gallery"/>
     <div className="home-gallery">
-      {[gallery.slice(0, 5), gallery.slice(5)].map((row, rowIndex) => (
+      {[gallery.slice(0, 5), gallery.slice(5)].map(row => (
         <div className="home-gallery-row" key={row[0][0]}>
-          {row.map(([name, alt], index) => (
-            <React.Fragment key={name}>
-              {(rowIndex > 0 || index > 0) && <span className="gallery-diamond" aria-hidden="true"/>}
-              <HomeImage name={name} alt={alt}/>
-            </React.Fragment>
-          ))}
+          {/* The photos repeat three times so the row can loop without a gap */}
+          <div className="gallery-track">
+            {[0, 1, 2].map(copy => row.map(([name, alt]) => (
+              <React.Fragment key={copy + name}>
+                <HomeImage name={name} alt={copy ? '' : alt} aria-hidden={copy ? 'true' : undefined}/>
+                <span className="gallery-diamond" aria-hidden="true"/>
+              </React.Fragment>
+            )))}
+          </div>
         </div>
       ))}
     </div>
