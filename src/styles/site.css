@@ -493,7 +493,7 @@ footer a { color:var(--wine); }
   .home-page #mood .mood-next { right:calc(var(--content-inset) + 6 * var(--content-unit)); }
   .home-page .mood-row { padding-inline:calc(var(--content-inset) + 9 * var(--content-unit)) calc(var(--content-inset) + 6 * var(--content-unit)); }
   .home-page .mood-row:not([open]) img { left:calc(var(--content-inset) + 38 * var(--content-unit)); width:calc(46 * var(--content-unit)); }
-  .home-page .mood-row:nth-child(4):not([open]) img { left:calc(var(--content-inset) + 36 * var(--content-unit)); width:calc(49 * var(--content-unit)); }
+  .home-page .mood-row:is(:nth-child(1),:nth-child(4)):not([open]) img { left:calc(var(--content-inset) + 36 * var(--content-unit)); width:calc(49 * var(--content-unit)); }
   .home-gallery { width:min(100%,var(--content-width)); margin-inline:auto; }
   .home-page .home-drinks,.home-page .home-mug,.home-page #board {
     padding-inline:calc(var(--content-inset) + 5 * var(--content-unit));
@@ -649,4 +649,52 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   .home-page .home-blind > div { padding-bottom:15vw; }
   .home-blind-heart { position:absolute; z-index:1; bottom:0; left:-3%; display:block; width:20vw; transform-origin:bottom; }
   .home-blind-heart.is-small { left:12%; width:13vw; }
+}
+
+/* Mood rows: pictures slide in from alternating sides, then lift and drift on hover */
+.reveal-ready .home-page .mood-row img[data-reveal] {
+  translate:28% 0;
+  transition:opacity .8s ease, transform .6s var(--ease-pop), translate 1s var(--ease-pop), filter .4s ease;
+}
+.reveal-ready .home-page .mood-row:nth-child(even) img[data-reveal] { translate:-28% 0; }
+.reveal-ready .home-page .mood-row img[data-reveal].is-in { translate:0 0; }
+.home-page .mood-row summary::after { transition:transform .35s var(--ease-pop); }
+@media (hover:hover) and (min-width:54rem) {
+  .home-page .mood-row:not([open]) summary:has(img) { clip-path:inset(-1.5vw -4px 0); }
+  .home-page .mood-row:nth-child(odd):not([open]) summary:hover img { transform:translate(-3%,-5%) scale(1.04); filter:drop-shadow(0 .6vw .8vw #5a223a30); }
+  .home-page .mood-row:nth-child(even):not([open]) summary:hover img { transform:translate(3%,-5%) scale(1.04); filter:drop-shadow(0 .6vw .8vw #5a223a30); }
+  .home-page .mood-row:not([open]) summary:hover::after { transform:translateX(.45em); }
+  .home-page .mood-row summary:hover { text-decoration:none; }
+  .home-page .mood-row summary:hover span { scale:1.05; }
+  .home-page .mood-row summary span { transition:scale .35s var(--ease-pop); }
+  .home-workshop { transition:translate .45s var(--ease-pop), box-shadow .45s ease; }
+  .home-workshop:hover { translate:0 -10px; box-shadow:0 18px 34px #674d2730; }
+}
+
+/* Gallery: two rows that scroll sideways on a loop, in opposite directions */
+.home-page .home-gallery { width:auto; margin-inline:0; }
+.home-gallery-row {
+  display:block; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.home-gallery-row:nth-child(2) { display:block; }
+.gallery-track {
+  display:flex; align-items:center; width:max-content;
+  padding-block:clamp(8px,1vw,16px);
+  animation:gallery-slide 48s linear infinite;
+}
+.home-gallery-row:nth-child(2) .gallery-track { animation-direction:reverse; animation-duration:54s; }
+.home-gallery-row:hover .gallery-track { animation-play-state:paused; }
+.home-gallery-row .gallery-track img {
+  width:auto; height:clamp(110px,12.5vw,240px); flex:none; margin-right:clamp(14px,2vw,34px);
+  transition:transform .45s var(--ease-pop), filter .45s ease;
+}
+.home-gallery-row .gallery-track img:hover { transform:scale(1.07) rotate(-1.5deg); filter:drop-shadow(0 .8vw 1.2vw #5a223a33); }
+.home-gallery-row .gallery-diamond { flex:none; margin:0 clamp(14px,2vw,34px) 0 0; width:clamp(12px,1.5vw,26px); }
+@keyframes gallery-slide { to { transform:translateX(calc(-100% / 3)); } }
+@media (prefers-reduced-motion:reduce) {
+  .gallery-track { animation:none; }
+  .home-gallery-row { overflow-x:auto; }
+  .reveal-ready .home-page .mood-row img[data-reveal] { translate:0 0; }
 }
