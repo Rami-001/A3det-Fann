@@ -3,11 +3,11 @@ import React, { useRef, useState } from 'react';
 
 const links = [
   ['Activities', '/activities'], ['Workshops', '/workshops'], ['Café', '/cafe'],
-  ['Shop', '/shop'], ['Groups', '/groups'], ['About', '/about'], ['Contact', '/#footer']
+  ['Shop', '/shop'], ['Groups', '/groups'], ['About', '/about'], ['Contact', '/contact']
 ];
 
 function Brand() {
-  return <a className="brand" href={sitePath('/')}>{["/", "/activities", "/workshops", "/cafe", "/shop", "/groups", "/about"].includes(currentPage) ? <img src={sitePath('/images/brand/logo.webp')} alt="A3det Fann"/> : "A3det Fann"}</a>;
+  return <a className="brand" href={sitePath('/')}>{["/", "/activities", "/workshops", "/cafe", "/shop", "/groups", "/about", "/contact", "/blind-date", "/mug-drawing", "/booking", "/booking/confirmed"].includes(currentPage) ? <img src={sitePath('/images/brand/logo.webp')} alt="A3det Fann"/> : "A3det Fann"}</a>;
 }
 
 export function Header() {
@@ -28,7 +28,7 @@ export function Header() {
     <nav id="explore-links" aria-label="Explore">{links.slice(0,4).map(link)}</nav>
     <div className="header-end">
       <nav id="studio-links" aria-label="Studio">{links.slice(4).map(link)}</nav>
-      <a className="button" href={sitePath('/workshops#featured')} onClick={() => setOpen(false)}>Book Now</a>
+      <a className="button" href={sitePath('/booking')} onClick={() => setOpen(false)}>Book Now</a>
     </div>
   </header>;
 }
@@ -42,7 +42,7 @@ const footerGroups = [
     ['All products', '/shop'], ['Cart'], ['Order help'],
   ]],
   ['A3det Fann', [
-    ['About us', '/about'], ['FAQ'], ['Contact'],
+    ['About us', '/about'], ['FAQ'], ['Contact', '/contact'],
   ]],
 ];
 
