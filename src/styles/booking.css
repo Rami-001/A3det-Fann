@@ -76,3 +76,9 @@ main > .booking-page { padding: 0; }
   .booking-print { align-self: start; margin: clamp(20px, 2.4vw, 36px) clamp(24px, 3.2vw, 48px) 0 0; }
   .booking-form { grid-template-columns: 747fr 654fr; }
 }
+
+/* Phones: smaller hero photos */
+@media (max-width: 39.99rem) {
+  .booking-print { width: 64%; }
+  .booking-plate { width: 60%; }
+}

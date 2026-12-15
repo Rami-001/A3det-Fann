@@ -62,3 +62,8 @@ main > .mug-page { padding: 0; }
   .mug-studio-inner { grid-template-columns: 860fr 412fr; }
   .mug-ticket { position: sticky; top: 20px; }
 }
+
+/* Phones: smaller hero mug */
+@media (max-width: 39.99rem) {
+  .mug-art { width: 70%; }
+}

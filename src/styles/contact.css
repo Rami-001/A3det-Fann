@@ -77,3 +77,14 @@ main > .contact-page { padding: 0; }
   .contact-columns { grid-template-columns: minmax(0, 860px) minmax(0, 470px); justify-content: space-between; }
   .contact-info { grid-template-columns: 1fr; align-content: space-between; }
 }
+
+/* Phones: info cards two per row */
+@media (max-width: 39.99rem) {
+  .contact-info { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .contact-info > div { padding: 18px 14px; border-radius: 24px; }
+  .contact-info h3 { font-size: 19px; }
+  .contact-info p { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+  /* Visit and Call hold long lines: full width. Open and Follow share a row. */
+  .contact-info > :is(:nth-child(1), :nth-child(3)) { grid-column: 1 / -1; }
+  .contact-info > :nth-child(3) { order: 1; }
+}

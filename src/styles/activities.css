@@ -126,9 +126,12 @@ main > .activities-page { padding:0; }
   .activity-collage-right > img { left:15%; }
   .activities-page #menu { padding:1.7rem 0 3rem; }
   .activities-page #menu h2 { margin-bottom:1rem; }
-  .activities-page #menu .cards { width:90%; gap:1rem; }
-  .activities-page #menu article { padding:1.25rem 1rem; border-radius:1rem; }
-  .activities-page #menu img { max-width:12rem; }
+  .activities-page #menu .cards { width:92%; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .activities-page #menu article { padding:1rem .6rem; border-radius:1rem; }
+  .activities-page #menu img { max-width:9rem; }
+  .activities-page #menu h3 { font-size:1.05rem; }
+  .activities-page #menu article p { font-size:.8125rem; }
+  .activities-page #menu article .button { font-size:.8125rem; padding-inline:.9em; }
   .activities-page .steps { padding:2rem 8vw 3rem; background-size:16vw 58vw; }
   .activities-page .steps article { --notch:12px; padding:1rem 1.5rem; border-radius:1rem; }
   .activities-page .steps article:nth-child(2) { transform:none; }

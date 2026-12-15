@@ -586,17 +586,6 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   .home-page .home-workshops { padding-block:calc(1.5rem + var(--pink-tile)) 2rem; }
 }
 
-@media (max-width:54rem) {
-  #root:has(.home-page) .site-header {
-    grid-template-areas:"explore brand end"; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-    gap:2vw; padding:.4rem 3%;
-  }
-  #root:has(.home-page) .menu-toggle { display:none; }
-  #root:has(.home-page) .site-header nav { display:flex; gap:1.4vw; font-size:clamp(12px,1.85vw,15px); }
-  #root:has(.home-page) #explore-links { margin:0; border:0; }
-  #root:has(.home-page) .header-end { display:flex; gap:1.4vw; }
-  #root:has(.home-page) .header-end .button { font-size:clamp(12px,1.85vw,15px); }
-}
 
 @media (max-width:50rem) {
   #root:has(.home-page) #footer {
@@ -607,17 +596,6 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
 }
 
 @media (max-width:38rem) {
-  #root:has(.home-page) .site-header { gap:1.5vw; padding-inline:2%; }
-  #root:has(.home-page) #explore-links,#root:has(.home-page) .header-end {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:0 1vw;
-  }
-  #root:has(.home-page) #studio-links { display:contents; }
-  #root:has(.home-page) .site-header nav a {
-    justify-self:center; min-height:32px; font-size:clamp(11px,2.7vw,14px);
-  }
-  #root:has(.home-page) .header-end .button {
-    grid-area:auto; justify-self:center; padding:.4em .6em; min-height:30px; font-size:clamp(11px,2.7vw,14px);
-  }
   #root:has(.home-page) #footer { grid-template-columns:repeat(4,minmax(0,1fr)); }
   #root:has(.home-page) #footer > strong { grid-column:1 / -1; }
 }
@@ -628,6 +606,7 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   .home-workshop h3 { font-size:1.25rem; }
   .home-workshop p { font-size:.9375rem; }
   .home-workshop em { font-size:.8125rem; }
+  .home-workshop img { width:min(62%,10rem); }
   .home-workshop:nth-child(2) { transform:rotate(2deg); }
   .home-workshops .cards::before,.home-workshops .cards::after { display:none; }
   .home-workshop:not(:last-child)::after { left:50%; top:calc(100% + 1rem); }

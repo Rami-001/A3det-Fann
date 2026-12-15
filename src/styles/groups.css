@@ -86,3 +86,14 @@ main > .groups-page { padding: 0; }
   .groups-phone-photos { display: none; }
   .groups-communities ul { grid-template-columns: 1fr 1fr; }
 }
+
+/* Phones: two community cards per row */
+@media (max-width: 39.99rem) {
+  .groups-communities ul { grid-template-columns: 1fr 1fr; gap: 44px 12px; }
+  .groups-page .group-card { gap: 10px; padding: 12px 8px; border-radius: 22px; }
+  .group-card > img { width: 96px; }
+  .group-card > div { flex: 1; padding: 12px 8px 34px; border-radius: 18px; }
+  .group-card h3 { font-size: 16px; }
+  .group-card p { font-size: 12.5px; }
+  .group-card .button { bottom: -20px; font-size: 14px; }
+}
