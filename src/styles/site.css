@@ -390,7 +390,7 @@ main > .home-page { padding:0; }
 .home-page .mood-row:not([open]) img {
   position:absolute; left:38%; top:.45vw; width:46%; height:auto;
 }
-.home-page .mood-row:nth-child(4):not([open]) img { left:36%; top:.45vw; width:49%; }
+.home-page .mood-row:is(:nth-child(1),:nth-child(4)):not([open]) img { left:36%; top:.45vw; width:49%; }
 .cart-dialog { width:min(38rem,calc(100% - 2rem)); max-width:none; padding:clamp(1.25rem,4vw,2rem); }
 .cart-dialog::backdrop { background:#27131dcc; }
 .cart-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
@@ -409,7 +409,7 @@ main > .home-page { padding:0; }
 .cart-whatsapp { --edge:#25d366; display:block; width:max-content; max-width:100%; margin:1.25rem auto 0; color:white; text-align:center; }
 @media(max-width:700px) {
   .home-page .mood-row:not([open]) img { left:44%; top:50%; width:43%; transform:translateY(-50%); }
-  .home-page .mood-row:nth-child(4):not([open]) img { left:42%; top:50%; width:46%; }
+  .home-page .mood-row:is(:nth-child(1),:nth-child(4)):not([open]) img { left:42%; top:50%; width:46%; }
 }
 .home-page .home-drinks { background:#ddf2ea url('/images/activities/mint-waves.webp') 0 0 / 8.2vw 29vw repeat; padding-bottom:7vw; }
 .home-drinks-art { position:relative; isolation:isolate; }
@@ -632,4 +632,11 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   .home-workshop:nth-child(2) { transform:rotate(2deg); }
   .home-workshops .cards::before,.home-workshops .cards::after { display:none; }
   .home-workshop:not(:last-child)::after { left:50%; top:calc(100% + 1rem); }
+}
+
+/* Desktop: smaller header buttons, bigger walk-in polaroids, Blind Date text further left */
+@media (min-width:54rem) {
+  .header-buttons .button { min-height:0; font-size:clamp(.75rem,.9vw,.95rem); padding:.5em .95em; }
+  .home-mood-art img { width:41%; padding:.9vw .9vw 3vw; }
+  .home-blind > div { padding-left:6vw; }
 }
