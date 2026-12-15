@@ -32,7 +32,7 @@ return <div className="home-page"><section id="about" className="hero pink split
       <span className="home-hero-cup" aria-hidden="true"/>
     </div>
   </section>
-  <section id="mood" className="stripes"><div><Title top="What’s your" bottom="mood today?"/><strong>Featured</strong><h3>Walk-in Activities</h3><p>No plan needed. Grab a seat, pick a project from the shelf and make something with your own hands.</p></div>
+  <section id="mood" className="stripes"><div><Title top="Ready to" bottom="make something?"/><strong>Featured</strong><h3>Walk-in Activities</h3><p>No plan needed. Grab a seat, pick a project from the shelf and make something with your own hands.</p></div>
     <div className="home-mood-art">
       <HomeImage name="walk-in-matcha" alt="Guest holding an iced matcha"/>
       <HomeImage name="walk-in-matcha" alt=""/>
@@ -66,7 +66,9 @@ return <div className="home-page"><section id="about" className="hero pink split
     <HomeImage name="iced-latte" width={671} height={1124} alt="Iced latte"/>
   </div><article id="drink-menu"><em>The drink list</em><h3>Favorites</h3>{['Iced Latte','Matcha','Iced Cappuccino','Hot Chocolate','Lemonade','Espresso'].map((v,i)=><p key={v}><span>{v}</span><span>${[4,5,4,3,4,2][i]}</span></p>)}<a className="button" href={sitePath('/cafe')}>Check Menu</a></article></div></section>
   <section className="yellow home-workshops"><Title top="Join Recent" bottom="Workshops"/><div className="cards">{['Beading & Keychains','Tatreez Embroidery','Candle Making'].map((name,i)=><article key={name} className="home-workshop"><em>{["all levels","Thread by thread","Smells so good"][i]}</em><HomeImage name="workshop" alt=""/><h3>{name}</h3><p className="workshop-description">{["Make your own bracelet or keychain, bead by bead.","Learn cross-stitch patterns passed down through generations.","Pour, scent and decorate a candle to light at home."][i]}</p><p>{['December 4th','December 12th','January 3rd'][i]}</p><a className="button" href={sitePath('/workshops')}>Book Seat</a></article>)}</div></section>
-  <section className="feature grid-paper home-blind"><div><Title top="Blind" bottom="Date"/><p>You never know what you’ll fall in love with.<br/>Let fate pick your next favorite.</p><a className="button" href={sitePath('/blind-date')}>Pick Date</a></div><figure><HomeImage name="blind-date" width={1333} height={1203} alt="Pink envelope with illustrated cupids"/><span>From: Fate</span><span>To: you</span></figure></section>
+  <section className="feature grid-paper home-blind"><div><Title top="Blind" bottom="Date"/><p>You never know what you’ll fall in love with.<br/>Let fate pick your next favorite.</p><a className="button" href={sitePath('/blind-date')}>Pick Date</a></div>
+    <img className="home-blind-heart hover-wiggle" src={sitePath('/images/shared/coaster-heart-half.webp')} alt=""/>
+    <img className="home-blind-heart is-small hover-wiggle" src={sitePath('/images/shared/coaster-heart-half.webp')} alt=""/><figure><HomeImage name="blind-date" width={1333} height={1203} alt="Pink envelope with illustrated cupids"/><span>From: Fate</span><span>To: you</span></figure></section>
   <section className="feature mint home-mug"><div><HomeImage name="pink-mug" width={1026} height={1026} alt="Illustrated pink mug"/></div><div><Title top="Your Mug," bottom="Your Rules"/><ol><li><span>Pick Your Mug</span></li><li><span>Paint Your Design Digitally</span></li><li><span>Post it and Tag Us!</span></li></ol><a className="button" href={sitePath('/mug-drawing')}>Start Designing</a></div></section>
   <section id="board" className="stripes">
     <Title top="Our" bottom="Board"/>
