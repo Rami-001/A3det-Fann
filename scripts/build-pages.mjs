@@ -15,7 +15,7 @@ for (const route of [
 
 // Publish the graphics used by the site. Design references stay in the source repository.
 const images = [
-  'brand/logo.webp', 'activities/originals', 'activities/mint-waves.webp',
+  'brand/logo.webp', 'brand/favicon.png', 'activities/originals', 'activities/mint-waves.webp',
   'home/originals', 'home/scalloped-backing.webp', 'shared/gallery-button.svg',
   'workshops/originals', 'workshops/scalloped-frame.svg',
   'shared/patterns', 'shared/paper-edge.webp', 'cafe', 'shop', 'groups', 'about',

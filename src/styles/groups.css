@@ -68,7 +68,7 @@ main > .groups-page { padding: 0; }
 .groups-circles .pill { border-radius: 2em; font-size: 14.5px; }
 .groups-circles .circle-white { background: white; color: var(--wine); }
 .groups-circles .circle-yellow { background: #f6efbd; color: var(--wine); }
-.groups-circles .circle-sage { background: var(--sage); color: var(--teal); }
+.groups-circles .circle-sage { background: var(--sage); color: var(--teal-deep); }
 .groups-circles .pill[aria-pressed=true] { background: var(--teal); color: white; box-shadow: var(--shadow-card); }
 .groups-form > .button { margin-top: 8px; font-size: clamp(17px, 1.45vw, 21px); }
 
