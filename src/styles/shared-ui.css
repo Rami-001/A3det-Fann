@@ -155,3 +155,4 @@
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .reveal-ready [data-reveal] { opacity: 1; transform: none; }
 }
+.site-header { z-index: 20; }
