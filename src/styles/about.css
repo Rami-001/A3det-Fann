@@ -85,3 +85,8 @@ main > .about-page { padding: 0; }
   .about-prints { margin-top: 19px; padding-bottom: 100px; }
   .about-offer ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Phones: smaller hero photo */
+@media (max-width: 39.99rem) {
+  .about-hero-photo { width: 78%; }
+}

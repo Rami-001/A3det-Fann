@@ -45,3 +45,12 @@ main > .cafe-page { padding: 0; }
 @media (min-width: 64rem) {
   .cafe-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* Phones: keep the hero and drink photos inside the screen */
+@media (max-width: 39.99rem) {
+  .cafe-hero-art { width: 112%; margin-left: -6%; }
+  .cafe-page .cafe-drinks { padding-top: 56px; }
+  .drink img { flex: none; height: 118px; }
+  .drink h3 { font-size: 15px; }
+  .drink .button { padding-inline: .9em; }
+}

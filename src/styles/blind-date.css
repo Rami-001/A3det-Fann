@@ -56,3 +56,8 @@ main > .blind-page { padding: 0; }
   .blind-form { grid-template-columns: 779fr 654fr; }
   .blind-details { position: sticky; top: 20px; }
 }
+
+/* Phones: smaller envelope */
+@media (max-width: 39.99rem) {
+  .envelope { width: 86%; }
+}

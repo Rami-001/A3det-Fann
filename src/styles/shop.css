@@ -84,3 +84,10 @@ main > .shop-page { padding: 0; }
   .shop-board-list { display: none; }
   .shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* Phones: keep the hero inside the screen */
+@media (max-width: 39.99rem) {
+  .shop-hero-art { width: 112%; margin-left: -6%; }
+  .product h3 { font-size: 16px; }
+  .product-price { font-size: 21px; }
+}
