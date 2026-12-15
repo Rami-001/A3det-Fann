@@ -1,0 +1,58 @@
+/* Blind Date page. Calendar, panels and step cards live in components.css. */
+main > .blind-page { padding: 0; }
+.blind-page { overflow: clip; }
+.blind-page > section { position: relative; padding: 0; }
+
+/* Hero */
+.blind-hero { z-index: 1; overflow: hidden; background: #ffe3ea; }
+.blind-blob { position: absolute; left: -.7%; top: calc(var(--header-overlap) + 12px); width: clamp(380px, 51vw, 772px); pointer-events: none; }
+.blind-hero-inner { position: relative; display: grid; align-items: end; max-width: 1512px; margin: auto; }
+.blind-intro { position: relative; padding: calc(var(--header-overlap) + clamp(60px, 12.4vw, 184px)) 20px clamp(120px, 14.5vw, 220px) clamp(20px, 10.8vw, 164px); }
+.blind-intro h1 { margin: 0; color: var(--pink); font-size: clamp(42px, 6.3vw, 95px); }
+.blind-intro p { max-width: 418px; margin: 16px 0 0; font-size: clamp(16px, 1.26vw, 19px); line-height: 1.29; }
+.blind-heart { position: absolute; bottom: 0; left: -6.3%; width: clamp(150px, 23.7vw, 358px); transform-origin: bottom; }
+.blind-heart.is-small { left: 37%; width: clamp(96px, 15.1vw, 228px); }
+.blind-envelope { position: relative; padding: 0 16px; }
+.envelope { width: 100%; max-width: 840px; margin: auto; }
+.envelope-arch { border-radius: 999px 999px 0 0; background: var(--pink); }
+.envelope-inside { background: var(--wine); }
+.envelope-cupids { transition: transform .7s var(--ease-pop); }
+.envelope:hover .envelope-cupids { transform: translateY(-24px); }
+.envelope-seal { display: grid; place-items: center; }
+.envelope-seal span { width: 70.7%; height: 70.7%; border-radius: 4.45px; background: var(--sage); rotate: 45deg; transition: rotate .5s ease; }
+.envelope:hover .envelope-seal span { rotate: 135deg; }
+.envelope-tag { display: grid; place-items: center; }
+.envelope-tag span {
+  display: grid; place-items: center; width: 93.5%; height: 57.7%; border-radius: 4.45px;
+  background: #f2eeea; color: var(--teal); font-style: italic; font-size: clamp(10px, 1.2vw, 18px);
+  box-shadow: 0 8.9px 20.8px #260d1438;
+}
+.envelope-tag.is-yellow span { height: 53%; background: var(--cream); color: var(--wine); font-size: clamp(11px, 1.37vw, 21px); }
+
+/* Booking form */
+.blind-page .blind-booking { background: #f8bdd7; }
+.blind-form {
+  position: relative; display: grid; align-items: start; gap: 18px;
+  max-width: 1515px; margin: auto; padding: clamp(50px, 5.7vw, 87px) clamp(16px, 2.1vw, 32px) clamp(70px, 6vw, 90px);
+}
+.panel .blind-gap { margin-top: clamp(24px, 2.4vw, 36px); }
+.blind-fields { display: grid; gap: 18px; margin-top: 20px; }
+.blind-summary { margin: 16px 0 0; text-align: center; color: var(--teal); font-size: 14px; }
+.blind-details { display: flex; flex-direction: column; }
+.blind-details .button { align-self: center; margin-top: 12px; font-size: clamp(17px, 1.45vw, 21px); }
+
+/* Steps */
+.blind-page .blind-steps { margin-top: -13px; padding: clamp(50px, 4.3vw, 64px) clamp(16px, 4vw, 40px) calc(var(--footer-overlap) + clamp(60px, 7vw, 110px)); background: #dff3ec; }
+.blind-steps h2, .blind-steps .step-cards { position: relative; max-width: 1330px; margin-inline: auto; }
+.blind-steps h2 { margin-bottom: clamp(36px, 3.6vw, 54px); }
+
+@media (min-width: 40rem) {
+  .blind-fields { grid-template-columns: 1fr 1fr; }
+  .blind-fields .is-wide { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .blind-hero-inner { grid-template-columns: 650px 1fr; align-items: start; }
+  .blind-envelope { padding: 44px 22px 0 16px; }
+  .blind-form { grid-template-columns: 779fr 654fr; }
+  .blind-details { position: sticky; top: 20px; }
+}
