@@ -23,7 +23,7 @@ function HomeImage({ name, alt, eager = false, className, width, height }) {
 }
 
 export default function HomePage() {
-return <div className="home-page"><section id="about" className="hero pink split home-hero"><div className="bubble"><h1>A Place<span>to Create</span></h1><p>Step into our creative world, a cozy space where you can sip, create, and enjoy!</p><div className="home-hero-actions"><a className="button" href={sitePath('/activities')}>Book Activity</a><a className="button light" href="#about">About Us</a></div></div>
+return <div className="home-page"><section id="about" className="hero pink split home-hero"><div className="bubble"><h1>A Place<span>to Create</span></h1><p>Step into our creative world, a cozy space where you can sip, create, and enjoy!</p><div className="home-hero-actions"><a className="button" href={sitePath('/activities')}>Book Activity</a><a className="button light" href={sitePath('/about')}>About Us</a></div></div>
     <div className="home-hero-art">
       <HomeImage name="studio" width={1654} height={1591} alt="Craft tables inside the A3det Fann studio" eager/>
       <HomeImage name="matcha-polaroid" alt="" eager/>
@@ -42,7 +42,7 @@ return <div className="home-page"><section id="about" className="hero pink split
   </section>
   <div className="home-mood-rows">{['Workshops','Café','Concept Shop','Groups'].map((name,i)=><details className="mood-row" key={name} id={i === 2 ? 'concept-shop' : i === 3 ? 'groups' : undefined}><summary><span>{name}</span>
     {i === 2 && <HomeImage name="shop" alt="Decorative mugs, lamps and a beaded heart"/>}
-    {i === 3 && <HomeImage name="groups" alt="Guests at a craft table"/>}</summary><a href={sitePath(['/workshops','#drinks','/activities','#about'][i])}>Explore {name}</a></details>)}</div>
+    {i === 3 && <HomeImage name="groups" alt="Guests at a craft table"/>}</summary><a href={sitePath(['/workshops','/cafe','/shop','/groups'][i])}>Explore {name}</a></details>)}</div>
   <section className="grid-paper home-gallery-section">
     <Title top="Our" bottom="Gallery"/>
     <div className="home-gallery">
@@ -62,10 +62,10 @@ return <div className="home-page"><section id="about" className="hero pink split
   <section id="drinks" className="mint home-drinks"><Title top="Sip" bottom="Our Drinks"/><div className="feature"><div className="home-drinks-art">
     <HomeImage name="iced-matcha" width={909} height={1184} alt="Iced matcha"/>
     <HomeImage name="iced-latte" width={671} height={1124} alt="Iced latte"/>
-  </div><article id="drink-menu"><em>The drink list</em><h3>Favorites</h3>{['Iced Latte','Matcha','Iced Cappuccino','Hot Chocolate','Lemonade','Espresso'].map((v,i)=><p key={v}><span>{v}</span><span>${[4,5,4,3,4,2][i]}</span></p>)}<a className="button" href="#drink-menu">Check Menu</a></article></div></section>
+  </div><article id="drink-menu"><em>The drink list</em><h3>Favorites</h3>{['Iced Latte','Matcha','Iced Cappuccino','Hot Chocolate','Lemonade','Espresso'].map((v,i)=><p key={v}><span>{v}</span><span>${[4,5,4,3,4,2][i]}</span></p>)}<a className="button" href={sitePath('/cafe')}>Check Menu</a></article></div></section>
   <section className="yellow home-workshops"><Title top="Join Recent" bottom="Workshops"/><div className="cards">{['Beading & Keychains','Tatreez Embroidery','Candle Making'].map((name,i)=><article key={name} className="home-workshop"><em>{["all levels","Thread by thread","Smells so good"][i]}</em><HomeImage name="workshop" alt=""/><h3>{name}</h3><p className="workshop-description">{["Make your own bracelet or keychain, bead by bead.","Learn cross-stitch patterns passed down through generations.","Pour, scent and decorate a candle to light at home."][i]}</p><p>{['December 4th','December 12th','January 3rd'][i]}</p><a className="button" href={sitePath('/workshops')}>Book Seat</a></article>)}</div></section>
-  <section className="feature grid-paper home-blind"><div><Title top="Blind" bottom="Date"/><p>You never know what you’ll fall in love with.<br/>Let fate pick your next favorite.</p><a className="button" href={sitePath('/activities')}>Pick Date</a></div><figure><HomeImage name="blind-date" width={1333} height={1203} alt="Pink envelope with illustrated cupids"/><span>From: Fate</span><span>To: you</span></figure></section>
-  <section className="feature mint home-mug"><div><HomeImage name="pink-mug" width={1026} height={1026} alt="Illustrated pink mug"/></div><div><Title top="Your Mug," bottom="Your Rules"/><ol><li><span>Pick Your Mug</span></li><li><span>Paint Your Design Digitally</span></li><li><span>Post it and Tag Us!</span></li></ol><a className="button" href={sitePath('/activities#menu')}>Start Designing</a></div></section>
+  <section className="feature grid-paper home-blind"><div><Title top="Blind" bottom="Date"/><p>You never know what you’ll fall in love with.<br/>Let fate pick your next favorite.</p><a className="button" href={sitePath('/blind-date')}>Pick Date</a></div><figure><HomeImage name="blind-date" width={1333} height={1203} alt="Pink envelope with illustrated cupids"/><span>From: Fate</span><span>To: you</span></figure></section>
+  <section className="feature mint home-mug"><div><HomeImage name="pink-mug" width={1026} height={1026} alt="Illustrated pink mug"/></div><div><Title top="Your Mug," bottom="Your Rules"/><ol><li><span>Pick Your Mug</span></li><li><span>Paint Your Design Digitally</span></li><li><span>Post it and Tag Us!</span></li></ol><a className="button" href={sitePath('/mug-drawing')}>Start Designing</a></div></section>
   <section id="board" className="stripes">
     <Title top="Our" bottom="Board"/>
     <div className="home-board">{board.map(([name, alt]) => <HomeImage key={name} name={name} alt={alt} className={name}/>)}</div>
