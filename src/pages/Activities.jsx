@@ -21,8 +21,8 @@ const steps = [
   ['Take It Home', 'Leave with your piece, or collect it once it is ready.'],
 ];
 
-function ActivityImage({ name, alt = '', eager = false }) {
-  return <img src={sitePath('/images/activities/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
+function ActivityImage({ name, alt = '', eager = false, className }) {
+  return <img className={className} src={sitePath('/images/activities/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
 function FramedPhoto({ name }) {
@@ -36,6 +36,10 @@ function openBooking() {
 }
 
 export default function Activities() {
+  React.useEffect(() => {
+    if (window.location.hash === '#menu') document.getElementById('menu').scrollIntoView();
+  }, []);
+
   return (
     <div className="activities-page">
       <section className="hero activity-hero">
@@ -63,8 +67,8 @@ export default function Activities() {
           {activities.map(([name, tag, description], index) => {
             const [first, last] = name.split(' ');
             return (
-              <article key={name}>
-                <ActivityImage name={cardImages[index]} alt={name}/>
+              <article key={name} className="hover-lift">
+                <ActivityImage className="pop-img" name={cardImages[index]} alt={name}/>
                 <em>{tag}</em>
                 <h3><span>{first}</span> {last}</h3>
                 <p>{description}</p>

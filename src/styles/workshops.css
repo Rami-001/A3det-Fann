@@ -48,11 +48,7 @@ main > .workshops-page { padding:0; }
 }
 .workshop-feature-art { position:relative; margin:0; isolation:isolate; }
 .workshops-page .workshop-feature-art .workshop-scalloped { position:absolute; top:-4%; left:6%; rotate:-9deg; font-size:clamp(15px,2.65vw,56px); padding:.32em .63em; }
-.workshop-polaroid { position:absolute; width:42%; bottom:-5%; right:-16%; isolation:isolate; }
-.workshop-polaroid::before {
-  content:""; position:absolute; z-index:-1; top:55%; left:50%; width:94%; height:113%; transform:translate(-50%,-50%) rotate(8deg);
-  border-radius:.5vw; background:#fffdfa; box-shadow:0 1vw 2vw #6b50253b;
-}
+.workshop-feature-art .workshop-polaroid { position:absolute; width:39%; bottom:-9%; right:-14%; --print-border:3%; }
 .workshop-feature-copy h2 {
   margin:0 4vw clamp(1.5rem,2.8vw,4rem) -5vw; padding:2.1vw 4.8vw; border-radius:1.65vw; text-align:left; rotate:-2.2deg;
   background:#fffaf9; box-shadow:0 .8vw 1.5vw #6b50251c; font-size:clamp(30px,4.35vw,95px);

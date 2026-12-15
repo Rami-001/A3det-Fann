@@ -60,9 +60,15 @@ main > .activities-page { padding:0; }
 @media(min-width:1000px) {
   .activities-page #menu .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
-.activities-page #menu article { display:flex; align-items:center; flex-direction:column; border-radius:2vw; padding:2.1vw 1.3vw 1.1vw; }
+.activities-page #menu article {
+  display:flex; align-items:center; flex-direction:column; border-radius:2vw; padding:2.1vw 1.3vw 1.1vw;
+  outline:4px solid transparent; outline-offset:-4px;
+}
 .activities-page #menu img { width:83%; aspect-ratio:1; object-fit:contain; }
-.activities-page #menu img:is([src$="mini-canvas.webp"],[src$="clay-boxes.webp"]) { transform:scale(1.18) translateY(3%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .activities-page #menu article.hover-lift:hover { transform: translateY(-6px) scale(1.06); z-index: 2; }
+}
+.activities-page #menu img:is([src$="mini-canvas.webp"],[src$="clay-boxes.webp"]) { scale:1.18; translate:0 3.54%; }
 .activities-page #menu em {
   z-index:1; margin:-.28em 0 .85em; padding:.55em .9em; font-size:clamp(13px,1.05vw,24px);
   border-radius:.45em; background:#ffdae6; box-shadow:0 .6vw 1.1vw #50312b30;
@@ -73,6 +79,12 @@ main > .activities-page { padding:0; }
 .activities-page #menu .scalloped {
   --edge:#ffdae6;
   font-size:clamp(14px,1.27vw,30px); margin-top:auto;
+}
+
+.activities-page #menu article .scalloped { background:transparent; }
+/* Keep the middle column offset independent of the shared hover transform. */
+@media (width > 54rem) {
+  .activities-page #menu article:nth-child(3n + 2) { translate:0 2.5vw; }
 }
 .activities-page .steps {
   --scallop-width:clamp(18px,2.75vw,60px);
@@ -108,10 +120,6 @@ main > .activities-page { padding:0; }
   .activity-intro p { font-size:max(.9375rem,calc(1.4 * var(--content-unit))); }
   .activities-page .activity-hero { min-height:min(47vw,38rem); padding-block:min(14vw,11.2rem) min(7vw,5.6rem); }
   .activities-page #menu .cards { width:min(92%,max(calc(70.6 * var(--content-unit)),52rem)); }
-}
-
-@media(max-width:54rem) {
-  .activities-page #menu article:nth-child(n) { transform:none; }
 }
 
 @media(max-width:700px) {

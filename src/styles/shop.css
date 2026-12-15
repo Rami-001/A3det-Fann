@@ -61,10 +61,6 @@ main > .shop-page { padding: 0; }
 .shop-products-upper { position: absolute; inset: 0 0 52%; background: #eefbf6; }
 .shop-tabs, .shop-grid { position: relative; }
 .shop-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 1.4vw, 22px); }
-.shop-tabs .pill {
-  width: clamp(132px, 15.2vw, 229px); min-height: clamp(44px, 4.2vw, 63px);
-  border-radius: 16px; font-size: clamp(16px, 1.6vw, 24px);
-}
 .shop-tabs .tab-snowglobes { background: var(--sage); color: var(--teal-deep); }
 .shop-tabs .tab-coasters { background: var(--pink); color: var(--wine); }
 .shop-tabs .tab-mugs { background: var(--cream); color: var(--teal); }

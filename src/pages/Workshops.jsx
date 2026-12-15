@@ -1,4 +1,5 @@
 import { sitePath } from '../sitePath';
+import { Polaroid } from '../components/Polaroid';
 import React from 'react';
 import { Title } from '../components/Layout';
 import '../styles/workshops.css';
@@ -39,7 +40,8 @@ export default function Workshops() {
         <figure className="workshop-feature-art">
           <WorkshopImage name="featured-beading" alt="Two guests working at the beading table"/>
           <span className="workshop-scalloped">Up First</span>
-          <div className="workshop-polaroid"><WorkshopImage name="featured-coaster" alt="A finished colorful bead coaster"/></div>
+          <Polaroid className="workshop-polaroid" src={sitePath('/images/workshops/originals/featured-coaster.webp')}
+            alt="A finished colorful bead coaster" tilt={8} photoTilt={9.5} scale={1.18}/>
         </figure>
         <div className="workshop-feature-copy">
           <Title top="Beading &" bottom="Keychains"/>

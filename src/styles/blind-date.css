@@ -50,14 +50,41 @@ main > .blind-page { padding: 0; }
   .blind-fields { grid-template-columns: 1fr 1fr; }
   .blind-fields .is-wide { grid-column: 1 / -1; }
 }
+@media (min-width: 40rem) {
+  .blind-hero { --unit: min(1vw, 15.12px); }
+  .blind-blob {
+    z-index: 1; left: calc(50% - 50 * var(--unit)); top: var(--header-overlap);
+    width: calc(53 * var(--unit));
+  }
+  .envelope > :not(.envelope-arch) { z-index: 2; }
+  .blind-booking .torn-edge { background-size: 100% 11px, 100% 21px; }
+  .blind-hero-inner {
+    grid-template-columns: 43% 57%; align-items: stretch;
+    padding-top: var(--header-overlap); min-height: calc(var(--header-overlap) + 41.8 * var(--unit));
+  }
+  .blind-intro {
+    z-index: 1; padding: calc(12 * var(--unit)) 0 calc(15 * var(--unit)) calc(11.2 * var(--unit));
+  }
+  .blind-intro h1 { font-size: calc(6.3 * var(--unit)); line-height: .86; }
+  .blind-intro p { width: 94%; margin: calc(.5 * var(--unit)) 0 0 1%; font-size: max(12px, 1.3 * var(--unit)); }
+  .blind-heart { left: -7%; width: 55%; bottom: -2%; }
+  .blind-heart.is-small { left: 37%; width: 36%; }
+  .blind-envelope { padding: calc(2.9 * var(--unit)) calc(1.45 * var(--unit)) 0 0; }
+  .envelope-arch { min-height: 100%; }
+}
 @media (min-width: 64rem) {
-  .blind-hero-inner { grid-template-columns: 650px 1fr; align-items: start; }
-  .blind-envelope { padding: 44px 22px 0 16px; }
   .blind-form { grid-template-columns: 779fr 654fr; }
   .blind-details { position: sticky; top: 20px; }
 }
 
 /* Phones: smaller envelope */
 @media (max-width: 39.99rem) {
-  .envelope { width: 86%; }
+  .blind-intro { position: static; padding: calc(var(--header-overlap) + 15vw) 12% 5vw 9%; }
+  .blind-blob { width: 102%; top: var(--header-overlap); }
+  .blind-envelope { padding: 0 0 5vw; }
+  .envelope { width: 81%; margin-right: 0; }
+  .envelope-tag span { white-space: nowrap; font-size: 2.35vw; }
+  .envelope-tag.is-yellow span { font-size: 2.5vw; }
+  .blind-heart { z-index: 1; left: -13%; width: 36%; }
+  .blind-heart.is-small { left: 12%; width: 24%; }
 }

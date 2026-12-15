@@ -2,6 +2,7 @@ import { sitePath } from '../sitePath';
 import React, { useState } from 'react';
 import { Title } from '../components/Layout';
 import { Art, Piece } from '../components/Art';
+import { Polaroid } from '../components/Polaroid';
 import { notify } from '../components/notify';
 import '../styles/groups.css';
 
@@ -72,14 +73,16 @@ export default function Groups() {
         <div className="pat pat-checker" style={{ '--c': '#bdddcd', '--size': '142px' }}/>
         <div className="groups-create-lower edge-wave-top"><div className="pat pat-waves-v" style={{ '--c': '#fce1c6' }}/></div>
         <div className="groups-create-head">
-          <img className="groups-print hover-straighten" style={{ '--r': '-4deg' }} src={img('photo-l')} alt="Guest holding her finished piece"/>
+          <Polaroid className="groups-print" src={img('photo-l')} alt="Guest holding her finished piece"
+            tilt={-4} photoTilt={-9} scale={1.17}/>
           <div className="groups-note" data-reveal>
             <div className="hover-straighten" style={{ '--r': '-2deg' }}>
               <h2>Want to create<span>your own group?</span></h2>
               <p>Fill the details below!</p>
             </div>
           </div>
-          <img className="groups-print hover-straighten" style={{ '--r': '4deg' }} src={img('photo-r')} alt="Painted mini canvases on easels"/>
+          <Polaroid className="groups-print" src={img('photo-r')} alt="Painted mini canvases on easels"
+            tilt={4} photoTilt={8} scale={1.16}/>
         </div>
         <form className="groups-form" onSubmit={submit}>
           <div className="groups-form-card" data-reveal>

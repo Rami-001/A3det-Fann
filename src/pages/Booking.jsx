@@ -1,4 +1,5 @@
 import { sitePath } from '../sitePath';
+import { Polaroid } from '../components/Polaroid';
 import React, { useState } from 'react';
 import Calendar, { dayLabel } from '../components/Calendar';
 import Ticket from '../components/Ticket';
@@ -26,9 +27,8 @@ export default function Booking() {
         <div className="booking-hero-inner">
           <img className="booking-plate spin-slow" src={img('scallop')} alt=""/>
           <div className="booking-title"><h1>Beading &amp;<span>Keychains</span></h1></div>
-          <figure className="booking-print hover-straighten" style={{ '--r': '4deg' }}>
-            <img src={img('photo')} alt="Two friends at a beading workshop"/>
-          </figure>
+          <Polaroid className="booking-print" src={img('photo')} alt="Two friends at a beading workshop"
+            tilt={4} photoTilt={4} scale={1.1} eager/>
         </div>
       </section>
 

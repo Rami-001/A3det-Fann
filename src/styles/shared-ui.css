@@ -64,15 +64,32 @@
 
 /* Hover effects */
 .hover-lift { transition: transform .35s var(--ease-pop), box-shadow .3s ease; }
-.hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-lg); }
+.hover-lift:is(:hover, :has(:focus-visible)) {
+  transform: translateY(-6px); box-shadow: var(--shadow-card-lg);
+}
+.cafe-page .drink:is(:hover, :has(:focus-visible)), .activities-page #menu article:is(:hover, :has(:focus-visible)) {
+  border-color: #ff9fbb; outline-color: #ff9fbb; background: #ffffff99;
+}
 
 /* Tilted photos and cards straighten on hover. Set the resting tilt with style="--r: -4deg" */
 .hover-straighten { transform: rotate(var(--r, 0deg)); transition: transform .45s var(--ease-pop); }
 .hover-straighten:hover { transform: rotate(0deg) scale(1.05); z-index: 5; }
 
+.polaroid {
+  position: relative; margin: 0; overflow: hidden; border-radius: 2%;
+  background: white; box-shadow: var(--shadow-card);
+}
+.polaroid-window {
+  margin: var(--print-border, 4%) var(--print-border, 4%) var(--print-base, 17%);
+  aspect-ratio: var(--photo-ratio, 1); overflow: hidden; border-radius: 1.5%;
+}
+.polaroid-window img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 /* An image inside a hovered card jumps a little */
 .pop-img { transition: transform .45s var(--ease-pop); }
-:is(.hover-lift, .pop-parent):hover .pop-img { transform: translateY(-8px) rotate(-3deg) scale(1.06); }
+:is(.hover-lift, .pop-parent):hover .pop-img, .hover-lift:has(:focus-visible) .pop-img {
+  transform: translateY(-8px) rotate(-3deg) scale(1.06);
+}
 
 /* Scalloped circles turn slowly on hover */
 .spin-slow { transition: transform .9s var(--ease-pop); }
@@ -114,6 +131,17 @@
 .pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
 .pill[aria-pressed=true], .pill[aria-selected=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; }
 
+:is(.cafe-tabs, .shop-tabs) .pill {
+  width: clamp(150px, 15.2vw, 229px); min-height: clamp(46px, 4.2vw, 63px);
+  padding-inline: .75em; border-radius: 16px; font-size: clamp(17px, 1.6vw, 24px);
+}
+@media (min-width: 54rem) {
+  :is(.cafe-tabs, .shop-tabs) .pill {
+    width: clamp(120px, 10.5vw, 165px); min-height: clamp(38px, 3vw, 46px);
+    border-radius: 14px; font-size: clamp(14px, 1.1vw, 17px);
+  }
+}
+
 /* Quantity picker ( - 1 + ) */
 .quantity {
   display: flex; align-items: center; justify-content: space-between;
@@ -154,5 +182,22 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .reveal-ready [data-reveal] { opacity: 1; transform: none; }
+  :is(.cafe-page .drink, .activities-page #menu article), :is(.cafe-page .drink, .activities-page #menu article) .pop-img { transform: none; }
 }
 .site-header { z-index: 20; }
+
+.back-to-top {
+  position: fixed; z-index: 30;
+  right: calc(clamp(14px, 2vw, 32px) + env(safe-area-inset-right));
+  bottom: calc(clamp(14px, 2vw, 32px) + env(safe-area-inset-bottom));
+  width: clamp(46px, 4vw, 54px); aspect-ratio: 1; padding: 0;
+  border-radius: 50%; border: 3px solid #fffbfa;
+  color: white; background: var(--wine); box-shadow: 0 4px 14px #55203640;
+  transition: transform .25s var(--ease-pop), background-color .2s;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top svg { display: block; margin: auto; }
+.back-to-top:hover { background: var(--teal); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .back-to-top:hover { transform: translateY(-3px); }
+}

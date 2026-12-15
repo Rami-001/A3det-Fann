@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 310">
+  <title>A3det Fann</title>
+  <g fill="#106d6c">
+    <path d="M13 190v-64a48 48 0 0 1 96 0v64z"/>
+    <path d="M124 190v-69h287v-8a27 27 0 1 1 29-27v104z"/>
+    <path d="m150 108 34-42 43 55h-22l-12-13zM259 73h105l-40 48h-25z"/>
+  </g>
+  <path fill="#073f40" d="M211 121h20v69h-20zM299 121h25l-13 15z"/>
+  <path fill="#e1bcb8" d="M141 218h348v-10a34 34 0 1 1 41-33v110H141z"/>
+  <path fill="#c38a89" d="M12 218h49a40 40 0 0 0 80 0h49a89 82 0 0 1-178 0z"/>
+  <path fill="none" stroke="#c38a89" stroke-width="14" stroke-linecap="round"
+    d="M260 224c-20 6-15 28 4 28-17 1-21 20-5 27"/>
+  <g fill="#96c6ad">
+    <path d="M30 157v-31a31 31 0 0 1 62 0v31z"/>
+    <circle cx="413" cy="86" r="12"/>
+    <circle cx="496" cy="175" r="15"/>
+    <path d="m27 44 17-17 17 17-17 17zm34 0 17-17 17 17-17 17z
+             M379 30l17-17 17 17-17 17zm34 0 17-17 17 17-17 17z
+             M472 108l21-21 21 21-21 21zM79 220l22-22 22 22-22 22z"/>
+  </g>
+</svg>

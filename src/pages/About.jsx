@@ -1,6 +1,7 @@
 import { sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
+import { Polaroid } from '../components/Polaroid';
 import '../styles/about.css';
 
 const img = name => sitePath('/images/about/' + name + '.webp');
@@ -11,12 +12,6 @@ const offers = [
   ['Accessories', 'scallop-pinklight-md'],
   ['Gift Boxes', 'scallop-yellow-md'],
 ];
-
-function Print({ name, alt, tilt, className }) {
-  return <figure className={'about-print hover-straighten ' + className} style={{ '--r': tilt + 'deg' }}>
-    <img src={img(name)} alt={alt} loading="lazy" decoding="async"/>
-  </figure>;
-}
 
 function ValueCard({ top, bottom, text, tilt }) {
   return <div className="about-value hover-straighten" style={{ '--r': tilt + 'deg' }} data-reveal>
@@ -37,7 +32,7 @@ export default function About() {
             <p>Step into our creative world, a cozy space where you can sip, create, and enjoy!</p>
             <img className="about-toy bob" style={{ '--r': '10deg' }} src={img('mug-toy')} alt=""/>
           </div>
-          <img className="about-hero-photo hover-straighten" src={img('hero')} alt="Inside the A3det Fann studio: craft tables, stools and a pegboard of supplies"/>
+          <img className="about-hero-photo" src={img('hero')} alt="Inside the A3det Fann studio: craft tables, stools and a pegboard of supplies"/>
         </div>
       </section>
 
@@ -45,8 +40,10 @@ export default function About() {
         <div className="pat pat-grid" style={{ '--c': '#fbccdf' }}/>
         <div className="about-story-inner">
           <div className="about-prints">
-            <Print name="room" alt="The A3det Fann craft room" tilt={-3} className="is-room"/>
-            <Print name="girls" alt="Two friends beading at A3det Fann" tilt={3} className="is-girls"/>
+            <Polaroid className="about-print is-room" src={img('room')} alt="The A3det Fann craft room"
+              tilt={-6} photoTilt={-6} scale={1.12}/>
+            <Polaroid className="about-print is-girls" src={img('girls')} alt="Two friends beading at A3det Fann"
+              tilt={7} photoTilt={7} scale={1.15}/>
           </div>
           <div className="about-story-card" data-reveal>
             <div className="hover-lift">

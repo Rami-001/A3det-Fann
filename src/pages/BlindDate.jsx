@@ -18,10 +18,10 @@ function Envelope() {
     <Piece x={592} y={255} w={241} h={394} className="envelope-arch"/>
     <Piece src={img('env-flap')} x={154.6} y={7} w={534} h={193}/>
     <Piece x={154.6} y={198.3} w={534} h={297} className="envelope-inside"/>
-    <Piece src={img('cupids')} x={264} y={53} w={424} h={404} className="envelope-cupids"/>
+    <Piece src={img('cupids')} x={215} y={79} w={370} h={353} className="envelope-cupids"/>
     <Piece src={img('env-front')} x={138} y={185.4} w={604} h={366}/>
     <Piece src={img('env-line')} x={150.1} y={346.2} w={544} h={154}/>
-    <Piece x={383.5} y={353.1} w={76.3} h={76.3} className="envelope-seal"><span/></Piece>
+    <Piece x={383.5} y={315} w={76.3} h={76.3} className="envelope-seal"><span/></Piece>
     <Piece x={98.4} y={112.2} w={141.1} h={87.9} className="envelope-tag">
       <span className="hover-straighten" style={{ '--r': '-17.39deg' }}>From: Fate</span>
     </Piece>

@@ -1,5 +1,6 @@
 import { sitePath } from '../sitePath';
-import React from 'react';
+import { Polaroid } from '../components/Polaroid';
+import React, { useEffect, useRef } from 'react';
 import { Title } from '../components/Layout';
 
 const gallery = [
@@ -22,12 +23,41 @@ function HomeImage({ name, alt, eager = false, className, width, height, ...rest
   return <img {...rest} className={className} width={width} height={height} src={sitePath('/images/home/originals/' + name + '.webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
+function PhotoBoard() {
+  const boardRef = useRef(null);
+  useEffect(() => {
+    const element = boardRef.current;
+    // The browser can resolve the URL fragment before React mounts the board.
+    if (window.location.hash === '#board') element.closest('section').scrollIntoView();
+    if (!('IntersectionObserver' in window)) return;
+    // Start once the photos are in view. Only reset after the whole board leaves.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= .4) element.dataset.motion = 'playing';
+        else if (!entry.isIntersecting) element.dataset.motion = 'waiting';
+      }
+    }, { threshold: [0, .4] });
+    element.dataset.motion = 'waiting';
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={boardRef} className="home-board">
+    {board.map(([name, alt], index) => (
+      <HomeImage key={name} name={name} alt={alt} className={name} style={{ '--board-order': index }}
+        onLoad={event => event.currentTarget.classList.add('loaded')}/>
+    ))}
+  </div>;
+}
+
 export default function HomePage() {
 return <div className="home-page"><section id="about" className="hero pink split home-hero"><div className="bubble"><h1>A Place<span>to Create</span></h1><p>Step into our creative world, a cozy space where you can sip, create, and enjoy!</p><div className="home-hero-actions"><a className="button" href={sitePath('/activities')}>Book Activity</a><a className="button light" href={sitePath('/about')}>About Us</a></div></div>
     <div className="home-hero-art">
       <HomeImage name="studio" width={1654} height={1591} alt="Craft tables inside the A3det Fann studio" eager/>
-      <HomeImage name="matcha-polaroid" alt="" eager/>
-      <HomeImage name="bottles-polaroid" alt="" eager/>
+      <Polaroid className="hero-matcha" src={sitePath('/images/home/originals/matcha-polaroid.webp')}
+        alt="" tilt={26} photoTilt={26} scale={1.38} eager/>
+      <Polaroid className="hero-bottles" src={sitePath('/images/home/originals/bottles-polaroid.webp')}
+        alt="" tilt={-24} photoTilt={-24} scale={1.55} eager/>
       <span className="home-hero-heart" aria-hidden="true"/>
       <span className="home-hero-cup" aria-hidden="true"/>
     </div>
@@ -75,6 +105,6 @@ return <div className="home-page"><section id="about" className="hero pink split
   <section className="feature mint home-mug"><div><HomeImage name="pink-mug" width={1026} height={1026} alt="Illustrated pink mug"/></div><div><Title top="Your Mug," bottom="Your Rules"/><ol><li><span>Pick Your Mug</span></li><li><span>Paint Your Design Digitally</span></li><li><span>Post it and Tag Us!</span></li></ol><a className="button" href={sitePath('/mug-drawing')}>Start Designing</a></div></section>
   <section id="board" className="stripes">
     <Title top="Our" bottom="Board"/>
-    <div className="home-board">{board.map(([name, alt]) => <HomeImage key={name} name={name} alt={alt} className={name}/>)}</div>
+    <PhotoBoard/>
   </section></div>;
 }

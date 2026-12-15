@@ -45,7 +45,7 @@ main > .groups-page { padding: 0; }
 .groups-page .groups-create { padding: clamp(50px, 8vw, 120px) clamp(16px, 4vw, 40px) calc(var(--footer-overlap) + clamp(60px, 7vw, 100px)); background: #dff3ec; }
 .groups-create-lower { position: absolute; inset: clamp(560px, 48%, 760px) 0 0; background: var(--cream); }
 .groups-create-head { position: relative; display: grid; align-items: center; gap: 24px; max-width: 1330px; margin: 0 auto 30px; }
-.groups-print { display: none; width: 100%; max-width: 300px; height: auto; margin: auto; padding: 5% 5% 22%; background: white; box-shadow: var(--shadow-card); }
+.groups-print { display: none; width: 100%; max-width: 300px; justify-self: center; --print-base: 20%; }
 .groups-note { position: relative; width: 100%; max-width: 751px; margin: auto; }
 .groups-note::before {
   content: ""; position: absolute; z-index: 1; top: -16px; left: 50%; translate: -50% 0;
