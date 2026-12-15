@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Art, Piece } from '../components/Art';
 import Quantity from '../components/Quantity';
 import { notify } from '../components/notify';
+import { useCart } from '../components/CartContext';
 import '../styles/cafe.css';
 
 const PRICE = 3;
@@ -24,7 +25,9 @@ const categories = [
 
 function DrinkCard({ name, image }) {
   const [qty, setQty] = useState(1);
+  const cart = useCart();
   function add() {
+    cart.addItem({ category: 'Cafe', name, price: PRICE, image }, qty);
     notify(`Added ${qty} × ${name} to your cart · ${qty * PRICE}$`);
     setQty(1);
   }

@@ -4,6 +4,7 @@ import { Title } from '../components/Layout';
 import { Art, Piece } from '../components/Art';
 import Quantity from '../components/Quantity';
 import { notify } from '../components/notify';
+import { useCart } from '../components/CartContext';
 import '../styles/shop.css';
 
 const img = name => sitePath('/images/shop/' + name + '.webp');
@@ -26,8 +27,10 @@ const categories = [
 /** Product card. Featured cards on the pin board have no quantity picker. */
 function Product({ name, price, image, bg, big, isFeatured }) {
   const [qty, setQty] = useState(1);
+  const cart = useCart();
   function add() {
     const count = isFeatured ? 1 : qty;
+    cart.addItem({ category: 'Shop', name, price, image }, count);
     notify(`Added ${count} × ${name} to your cart · $${price * count}`);
     setQty(1);
   }
