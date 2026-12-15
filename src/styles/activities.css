@@ -138,3 +138,10 @@ main > .activities-page { padding:0; }
   .activities-page .steps > div { gap:.8rem; }
   .activities-page .steps p { font-size:1rem; }
 }
+
+/* Desktop: hero text and buttons aligned to the left */
+@media (min-width:54rem) {
+  .activity-intro { padding-left:2.5vw; text-align:left; }
+  .activities-page .activity-intro p { margin-inline:0; }
+  .activity-actions { justify-content:flex-start; }
+}

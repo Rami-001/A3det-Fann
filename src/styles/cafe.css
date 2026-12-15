@@ -54,3 +54,8 @@ main > .cafe-page { padding: 0; }
   .drink h3 { font-size: 15px; }
   .drink .button { padding-inline: .9em; }
 }
+
+/* Desktop: smaller drink tabs */
+@media (min-width: 54rem) {
+  .cafe-tabs .pill { width: clamp(120px, 10.5vw, 165px); min-height: clamp(38px, 3vw, 46px); border-radius: 14px; font-size: clamp(14px, 1.1vw, 17px); }
+}

@@ -41,6 +41,8 @@ return <div className="home-page"><section id="about" className="hero pink split
     <a className="mood-next" href={sitePath('/activities')} aria-label="Explore walk-in activities"></a>
   </section>
   <div className="home-mood-rows">{['Workshops','Café','Concept Shop','Groups'].map((name,i)=><details className="mood-row" key={name} id={i === 2 ? 'concept-shop' : i === 3 ? 'groups' : undefined}><summary><span>{name}</span>
+    {i === 0 && <HomeImage name="workshops-row" alt="Guests with their workshop creations"/>}
+    {i === 1 && <HomeImage name="cafe-row" alt="Hot and iced drinks from the café"/>}
     {i === 2 && <HomeImage name="shop" alt="Decorative mugs, lamps and a beaded heart"/>}
     {i === 3 && <HomeImage name="groups" alt="Guests at a craft table"/>}</summary><a href={sitePath(['/workshops','/cafe','/shop','/groups'][i])}>Explore {name}</a></details>)}</div>
   <section className="grid-paper home-gallery-section">
