@@ -16,8 +16,8 @@ main > .workshops-page { padding:0; }
   background:repeating-conic-gradient(#ffafca 0 25%,#ffdbe6 0 50%) 0 0/3.55vw 3.55vw;
 }
 .workshops-intro {
-  align-self:stretch; display:flex; flex-direction:column; justify-content:center; align-items:center;
-  gap:clamp(1.25rem,2vw,2.5rem); text-align:center;
+  align-self:stretch; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  gap:clamp(1.25rem,2vw,2.5rem); text-align:left;
   padding:clamp(2.5rem,5vw,5rem) clamp(2rem,5vw,4rem);
   background:#fdf7fa; border-radius:0 45% 38% 0 / 0 51% 52% 0; box-shadow:1.2vw 0 4vw #68223a16;
 }
@@ -106,9 +106,16 @@ main > .workshops-page { padding:0; }
 }
 
 @media(max-width:700px) {
-  .workshops-page .workshops-hero { grid-template-columns:1fr; padding:2rem 0 1rem; }
-  .workshops-intro { padding:2.5rem 11vw; margin-right:7vw; }
-  .workshops-hero-art { margin:0 auto; width:83%; min-height:65vw; }
+  .workshops-page .workshops-hero {
+    grid-template-columns:52% minmax(0,1fr); gap:1.5vw; padding-right:2vw;
+  }
+  .workshops-intro { padding:5.5vw 6vw 5.5vw 4vw; gap:clamp(.55rem,2.5vw,1rem); }
+  .workshops-intro h1 { font-size:clamp(1.5rem,7vw,2.75rem); }
+  .workshops-intro p { font-size:clamp(.71875rem,3vw,1rem); line-height:1.35; }
+  .workshops-page .workshops-intro .workshop-scalloped {
+    margin-top:0; min-height:2rem; padding:.55em 1.3em; font-size:clamp(.7rem,3vw,.9rem);
+  }
+  .workshops-hero-art { height:auto; min-height:0; aspect-ratio:1.05; width:100%; }
   .workshop-feature { grid-template-columns:minmax(0,1fr); gap:clamp(3.25rem,11vw,5rem); padding:2rem 7vw 2.75rem; }
   .workshop-feature-art { width:85%; }
   .workshop-feature-copy h2 { margin:0 0 1.5rem; padding:1rem; border-radius:1rem; }
@@ -126,8 +133,6 @@ main > .workshops-page { padding:0; }
   .workshop-row-actions { grid-column:1 / -1; }
 }
 
-/* Desktop: hero text on the left and a two-line featured title, as in the design */
 @media (min-width:54rem) {
-  .workshops-intro { align-items:flex-start; text-align:left; }
   .workshop-feature-copy h2 { white-space:nowrap; }
 }

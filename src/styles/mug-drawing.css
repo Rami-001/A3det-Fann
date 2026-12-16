@@ -34,6 +34,7 @@ main > .mug-page { padding: 0; }
 .mug-page .mug-studio { background: #f8bdd7; }
 .mug-studio-inner {
   position: relative; display: grid; align-items: start; gap: clamp(18px, 2.6vw, 40px);
+  grid-template-columns: minmax(0, 1fr);
   max-width: 1512px; margin: auto; padding: clamp(50px, 5.4vw, 82px) clamp(16px, 6.6vw, 100px) clamp(70px, 6.6vw, 100px);
 }
 .mug-tool { min-width: clamp(92px, 8.6vw, 130px); }
@@ -47,7 +48,7 @@ main > .mug-page { padding: 0; }
 .panel .mug-gap { margin-top: 32px; }
 .mug-colors { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
 .mug-colors .choices { margin: 0; }
-.mug-colors [role=radiogroup] { display: flex; gap: 14px; }
+.mug-colors [role=radiogroup] { display: flex; flex-wrap: wrap; gap: 14px; }
 .mug-colors [role=radio] { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; transition: transform .2s ease; }
 .mug-colors [role=radio]:hover { transform: scale(1.1); }
 .mug-colors [role=radio][aria-checked=true] { box-shadow: 0 0 0 3px white, 0 0 0 6px var(--wine); }
@@ -70,4 +71,9 @@ main > .mug-page { padding: 0; }
 /* Phones: smaller hero mug */
 @media (max-width: 39.99rem) {
   .mug-art { width: 70%; }
+}
+@media (max-width: 24rem) {
+  .mug-studio-inner { padding-inline: 14px; }
+  .mug-colors [role=radiogroup] { width: 100%; justify-content: space-between; gap: 10px; }
+  .mug-colors [role=radio] { width: clamp(38px, 12vw, 44px); height: auto; aspect-ratio: 1; }
 }

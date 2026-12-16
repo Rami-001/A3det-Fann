@@ -95,11 +95,6 @@ footer { position:relative; margin-top:calc(-1 * var(--footer-overlap)); padding
 #footer .footer-action--pink { --edge:var(--pink); }
 #footer .footer-action--teal { --edge:var(--teal); color:white; }
 #footer .footer-action--cream { --edge:var(--cream); }
-@media(max-width:800px) {
-  #footer { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; padding:2.5rem 7vw; }
-  #footer .footer-brand .brand img { margin:0; }
-  #footer .footer-brand ul { margin-top:1em; }
-}
 dialog { border:0; border-radius:1em; padding:2em; color:var(--wine); }
 @media(max-width:700px) {
   footer,.row { flex-wrap:wrap; }
@@ -604,7 +599,14 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   }
   .header-end { display:contents; }
   .header-buttons { grid-area:book; justify-self:end; }
-  .header-buttons .button { min-height:44px; padding:.5em .7em; font-size:.75rem; }
+  .header-buttons .button {
+    min-height:44px; padding:0 .7em; font-size:clamp(.65rem,2.8vw,.75rem);
+    background:transparent;
+  }
+  /* Keep the tap area taller than the visible pill. */
+  .header-buttons .button::before {
+    content:""; inset:6px 0; border-radius:inherit; clip-path:none;
+  }
   .menu-toggle {
     grid-area:toggle; display:inline-flex; gap:.5em; align-items:center; justify-self:start;
     min-width:44px; padding:.5em .3em; background:transparent; color:var(--wine);
@@ -637,11 +639,7 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
     position:static; width:.45rem; height:.45rem; border:solid currentColor; border-width:2px 2px 0 0;
     background:none; border-radius:0; transform:rotate(45deg);
   }
-  #footer a:not(.brand), #footer li button {
-    display:inline-flex; align-items:center; min-height:44px;
-  }
   .site-header .brand { display:grid; place-items:center; min-height:44px; }
-  #footer { font-size:.9375rem; }
 }
 
 @media (max-width:24rem) {
@@ -700,17 +698,32 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
   .home-page .home-hero-actions .button { font-size:.65625rem; }
 }
 
-@media (max-width:50rem) {
-  #root:has(.home-page) #footer {
-    grid-template-columns:1fr 1fr .9fr 1fr 1.5fr; gap:2vw; padding:6vw 4vw; font-size:clamp(12px,2vw,15px);
+@media (max-width:54rem) {
+  #footer {
+    grid-template-columns:1.25fr 1fr 1fr; gap:1.25rem 3vw;
+    padding:1.75rem 5vw calc(3rem + env(safe-area-inset-bottom));
+    font-size:clamp(.8125rem,3.5vw,.9375rem);
   }
-  #root:has(.home-page) #footer :is(a:not(.brand), li button) { min-height:28px; }
+  #footer .footer-brand, #footer .footer-cta { grid-column:1 / -1; }
+  #footer .footer-brand {
+    display:flex; align-items:center; justify-content:space-between;
+    padding-bottom:1rem; border-bottom:1px solid #f4dce5;
+  }
+  #footer .social-links { margin:0; gap:.25rem; }
+  #footer .social-links a { width:44px; }
+  #footer ul { margin-top:.4rem; }
+  #footer li { margin:0; }
+  #footer li :is(a,button) { display:inline-flex; align-items:center; min-height:44px; }
+  #footer .footer-cta { padding-top:1.25rem; border-top:1px solid #f4dce5; text-align:center; }
+  #footer .footer-actions { flex-flow:row wrap; justify-content:center; gap:1rem; }
+  #footer .footer-action { min-height:40px; align-content:center; padding:.6em 1.1em; }
 }
-
-@media (max-width:38rem) {
-  #root:has(.home-page) #footer { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #root:has(.home-page) #footer .social-links { flex-direction:column; }
-  #root:has(.home-page) #footer .footer-cta { grid-column:1 / -1; }
+@media (max-width:33rem) {
+  #footer .footer-actions { flex-direction:column; align-items:center; gap:.75rem; font-size:.8125rem; }
+  #footer .footer-action { width:min(100%,12rem); }
+}
+@media (max-width:22rem) {
+  #footer { grid-template-columns:1.1fr 1fr 1.15fr; column-gap:2vw; }
 }
 
 @media (width < 800px) {
@@ -726,7 +739,7 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
 }
 
 /* Desktop header buttons and walk-in polaroids */
-@media (min-width:54rem) {
+@media (width > 54rem) {
   .header-buttons .button { min-height:0; font-size:clamp(.75rem,.9vw,.95rem); padding:.5em .95em; }
   .home-mood-art img { width:41%; padding:.9vw .9vw 3vw; }
 }
