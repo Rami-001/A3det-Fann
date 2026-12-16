@@ -70,7 +70,11 @@ textarea.field.is-pink { min-height: 110px; border-radius: 18px; resize: vertica
 /* White + pink torn paper strip at the top of a section */
 .torn-edge {
   position: absolute; z-index: 3; left: 0; right: 0; top: -20px; height: 21px; pointer-events: none;
-  background: url('/images/shared/torn-pink.webp') 0 10px / 1512px 11px repeat-x, url('/images/shared/torn-white.webp') 0 0 / 1512px 21px repeat-x;
+  background: white; clip-path: url(#torn);
+}
+.torn-edge::after {
+  content: ""; position: absolute; inset: 48% 0 0;
+  background: #f8bdd8; clip-path: url(#torn); transform: scaleX(-1);
 }
 
 @media (min-width: 64rem) {

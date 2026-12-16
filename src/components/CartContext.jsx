@@ -2,6 +2,15 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext(null);
 const storageKey = 'a3det-fann-cart';
+const deliveryKey = 'a3det-fann-delivery';
+export const deliveryCharge = 4;
+
+// Older carts refer to the original shop filenames. Preserve quantities and prices.
+const oldShopPhotos = {
+  'blanket-beige-rot': 'beige-blanket', 'blanket-pink': 'pink-blanket',
+  'snowglobe-rot': 'moon-lamp', snowglobe: 'moon-lamp', coaster: 'pink-heart-coaster',
+  'yellow-mug': 'yellow-bow-mug', 'flowers-mug-rot': 'red-flower-mug',
+};
 
 function readStoredItems() {
   const saved = window.localStorage.getItem(storageKey);
@@ -14,15 +23,23 @@ function readStoredItems() {
   )) {
     throw new Error('Stored cart contains invalid items');
   }
-  return items;
+  return items.map(item => item.category !== 'Cafe' && Object.hasOwn(oldShopPhotos, item.image)
+    ? { ...item, image: 'products/' + oldShopPhotos[item.image] }
+    : item);
 }
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState(readStoredItems);
+  const [delivery, setDelivery] = useState(() => items.length > 0 && localStorage.getItem(deliveryKey) === 'true');
 
   useEffect(() => {
     window.localStorage.setItem(storageKey, JSON.stringify(items));
+    if (!items.length) setDelivery(false);
   }, [items]);
+
+  useEffect(() => {
+    localStorage.setItem(deliveryKey, String(delivery));
+  }, [delivery]);
 
   function addItem(product, quantity) {
     const cartProduct = { category: 'Shop', ...product };
@@ -43,10 +60,18 @@ export function CartProvider({ children }) {
     setItems(current => current.filter(item => item.name !== name));
   }
 
+  const clearCart = () => setItems([]);
+
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
   const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
 
-  return <CartContext.Provider value={{ items, itemCount, subtotal, addItem, removeItem }}>
+  const deliveryFee = delivery && items.length ? deliveryCharge : 0;
+  const total = subtotal + deliveryFee;
+
+  return <CartContext.Provider value={{
+    items, itemCount, subtotal, addItem, removeItem, clearCart,
+    delivery, setDelivery, deliveryFee, total,
+  }}>
     {children}
   </CartContext.Provider>;
 }

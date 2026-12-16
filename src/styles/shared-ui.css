@@ -18,13 +18,21 @@
 
 /* Background patterns: put <div class="pat pat-…" style="--c: colour"> inside a positioned section */
 .pat { position: absolute; inset: 0; pointer-events: none; }
-.pat-waves-v {
-  background: var(--c);
-  mask: url('/images/shared/patterns/waves-v.svg') 0 0 / calc(124px * var(--ps)) calc(192px * var(--ps)) repeat;
+.wave-stripes {
+  width: calc(100% / var(--ps)); height: calc(100% / var(--ps));
+  transform-origin: top left; transform: scale(var(--ps));
 }
-.pat-waves-h {
-  background: var(--c);
-  mask: url('/images/shared/patterns/waves-h.svg') 0 0 / calc(330px * var(--ps)) calc(124px * var(--ps)) repeat;
+.wave-stripes.tall { z-index: -1; }
+.flower { clip-path: url(#flower); }
+/* Overlapping circular arcs keep the scallops smooth across the whole hero. */
+.paper-edge {
+  --pitch: min(8.8vw, 133px);
+  --radius: calc(var(--pitch) * .54);
+  position: absolute; inset: auto 0 0; z-index: 6;
+  height: var(--paper-height); pointer-events: none;
+  background: linear-gradient(#f6f5f5, #f1f0f0);
+  mask: radial-gradient(circle var(--radius) at 50% var(--radius), black calc(100% - .8px), transparent)
+    calc(50% + var(--pitch) / 2) 0 / var(--pitch) 100% repeat-x;
 }
 .pat-checker {
   --cell: calc(var(--size, 126px) * var(--ps));
@@ -47,19 +55,31 @@
 .art { position: relative; }
 
 /* Section edges: wavy or scalloped tops and bottoms */
+/* Two alternating arcs meet halfway along each wave. */
+.edge-wave-top, .edge-wave-bottom {
+  --unit: max(var(--ps), .7);
+  --wave: calc(480px * var(--unit));
+  --depth: calc(40px * var(--unit));
+  --radius: calc(458px * var(--unit));
+  --offset: calc(var(--radius) + 8px * var(--unit));
+  --crest: radial-gradient(circle var(--radius) at 50% var(--offset), #000 99.8%, transparent);
+  --trough: radial-gradient(circle var(--radius) at 50% calc(var(--depth) - var(--radius)), transparent 99.8%, #000);
+}
 .edge-wave-top {
-  --eh: calc(48px * max(var(--ps), .7));
-  mask: url('/images/shared/patterns/edge-wave.svg') 0 0 / calc(480px * var(--ps)) var(--eh) repeat-x,
-    linear-gradient(#000 0 0) 0 calc(var(--eh) - 1px) / 100% 100% no-repeat;
+  mask: var(--crest) center top / var(--wave) var(--depth) repeat-x,
+    var(--trough) calc(50% + var(--wave) / 2) top / var(--wave) var(--depth) repeat-x,
+    linear-gradient(black 0 0) 0 calc(var(--depth) - 1px) / 100% 100% no-repeat;
 }
 .edge-wave-bottom {
-  --eh: calc(48px * max(var(--ps), .7));
-  mask: url('/images/shared/patterns/edge-wave-b.svg') 0 100% / calc(480px * var(--ps)) var(--eh) repeat-x,
-    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--eh) + 1px) no-repeat;
+  mask: radial-gradient(circle var(--radius) at 50% calc(var(--depth) - var(--offset)), #000 99.8%, transparent)
+      center bottom / var(--wave) var(--depth) repeat-x,
+    radial-gradient(circle var(--radius) at 50% var(--radius), transparent 99.8%, #000)
+      calc(50% + var(--wave) / 2) bottom / var(--wave) var(--depth) repeat-x,
+    linear-gradient(black 0 0) 0 0 / 100% calc(100% - var(--depth) + 1px) no-repeat;
 }
 .edge-scallop-top {
-  mask: url('/images/shared/patterns/edge-scallop.svg') 0 0 / 30px 14px repeat-x,
-    linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+  mask: radial-gradient(ellipse 50% 100% at 50% 100%, #000 96%, transparent) 0 0 / 30px 10px repeat-x,
+    linear-gradient(#000 0 0) 0 9px / 100% 100% no-repeat;
 }
 
 /* Hover effects */
@@ -130,17 +150,6 @@
 }
 .pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
 .pill[aria-pressed=true], .pill[aria-selected=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; }
-
-:is(.cafe-tabs, .shop-tabs) .pill {
-  width: clamp(150px, 15.2vw, 229px); min-height: clamp(46px, 4.2vw, 63px);
-  padding-inline: .75em; border-radius: 16px; font-size: clamp(17px, 1.6vw, 24px);
-}
-@media (min-width: 54rem) {
-  :is(.cafe-tabs, .shop-tabs) .pill {
-    width: clamp(120px, 10.5vw, 165px); min-height: clamp(38px, 3vw, 46px);
-    border-radius: 14px; font-size: clamp(14px, 1.1vw, 17px);
-  }
-}
 
 /* Quantity picker ( - 1 + ) */
 .quantity {

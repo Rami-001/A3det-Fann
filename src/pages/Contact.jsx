@@ -1,6 +1,7 @@
 import { sitePath } from '../sitePath';
 import React, { useState } from 'react';
 import { notify } from '../components/notify';
+import { instagram, tiktok, whatsapp } from '../social';
 import '../styles/contact.css';
 
 const img = name => sitePath('/images/contact/' + name + '.webp');
@@ -10,7 +11,7 @@ const info = [
   ['Visit', '#fff5be', [['Saida (Sidon), South Lebanon', MAPS], ['Plus code H95H+H84']]],
   ['Open', '#ffb3c9', [['Tuesday to Sunday'], ['12:00 – 6:00 pm']]],
   ['Call or text', '#9ac6ae', [['81 996 558', 'tel:+96181996558'], ['A3det_Fan@gmail.com', 'mailto:A3det_Fan@gmail.com']]],
-  ['Follow', '#ffdce5', [['Instagram @a3detfann', 'https://instagram.com/a3detfann'], ['TikTok · WhatsApp', 'https://wa.me/96181996558']]],
+  ['Follow', '#ffdce5', [['Instagram @a3detfann', instagram], ['TikTok', tiktok], ['WhatsApp', whatsapp]]],
 ];
 
 function Field({ label, wide, multiline, ...props }) {
@@ -38,7 +39,7 @@ export default function Contact() {
         <div className="pat pat-checker" style={{ '--c': '#f8bdd78c', '--size': '141px' }}/>
         <h1>Say<span>Hello</span></h1>
         <img className="contact-heart hover-wiggle" src={sitePath('/images/shared/coaster-heart-half.webp')} alt=""/>
-        <img className="contact-blanket bob" src={sitePath('/images/shop/blanket-pink.webp')} alt=""/>
+        <img className="contact-blanket bob" src={sitePath('/images/shop/products/pink-blanket.webp')} alt=""/>
         <img className="contact-flower hover-wiggle" src={img('coaster-flower-half')} alt=""/>
       </section>
 

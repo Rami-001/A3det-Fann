@@ -1,0 +1,25 @@
+.checkout-page { padding: max(64px, 7vw) 16px; background: #ffe3ea; }
+.checkout-sheet { margin: auto; max-width: 40rem; padding: clamp(22px, 4vw, 48px); border-radius: 24px; background: #fffcfa; box-shadow: var(--shadow-card); }
+.checkout-sheet h1 { font-size: clamp(2rem, 5vw, 4rem); }
+.checkout-sheet ul { list-style: none; padding: 0; }
+.checkout-sheet li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .65rem; border-bottom: 1px solid #f3c8d5; }
+.checkout-sheet form, .checkout-sheet label { display: grid; gap: .5rem; }
+.checkout-sheet form { gap: 1rem; }
+.checkout-sheet input, .checkout-sheet textarea { font: inherit; padding: .6rem; border: 1px solid #ab7e88; border-radius: .6rem; min-width: 0; }
+.checkout-sheet textarea { width:100%; resize:vertical; }
+.checkout-sheet p { overflow-wrap: anywhere; }
+.checkout-sheet button { background: var(--teal); color: white; }
+.checkout-sheet button:disabled { opacity: .6; cursor: default; }
+.checkout-sheet a { text-decoration: underline; }
+
+.checkout-sheet fieldset { border: 1px solid #f3c8d5; border-radius: 12px; padding: .8rem; }
+.checkout-sheet fieldset label:has(input[type="radio"]) { display: flex; align-items: center; padding: .4rem; cursor: pointer; }
+.checkout-sheet .demo-card {
+  display: grid; gap: .9rem; min-width: 0; margin: 0;
+  background: #e6f6f0; border-color: #9ac6ae; color: var(--teal-deep);
+}
+.demo-card legend { font-weight: 700; padding: 0 .35rem; }
+.demo-card p { margin: 0; font-size: .9rem; }
+.demo-card label { min-width: 0; font-size: 1rem; font-weight: 600; }
+.checkout-sheet .demo-card input { width: 100%; border-color: #84b7a4; font-weight: 400; }
+.demo-card-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }

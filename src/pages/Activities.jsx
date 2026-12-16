@@ -1,3 +1,4 @@
+import { Waves } from '../components/Patterns';
 import { sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
@@ -80,6 +81,7 @@ export default function Activities() {
       </section>
 
       <section id="how" className="steps mint">
+        <Waves tall/>
         <Title top="How it" bottom="Works"/>
         <div>
           {steps.map(([title, copy], index) => (

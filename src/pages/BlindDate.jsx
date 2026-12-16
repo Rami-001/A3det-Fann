@@ -43,7 +43,7 @@ export default function BlindDate() {
   return (
     <div className="blind-page">
       <section className="blind-hero">
-        <img className="blind-blob" src={img('blob-hero')} alt=""/>
+        <div className="blind-blob" aria-hidden="true"/>
         <div className="blind-hero-inner">
           <div className="blind-intro">
             <h1>Blind<span>Date</span></h1>

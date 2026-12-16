@@ -1,0 +1,79 @@
+.catalog {
+  position: relative;
+  max-width: 1330px;
+  margin: auto;
+  scroll-margin-top: 24px;
+}
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 1.4vw, 22px);
+}
+.catalog-filters .pill {
+  min-width: clamp(104px, 10.5vw, 165px);
+  min-height: 44px;
+  padding: .55em .9em;
+  border-radius: 14px;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.catalog-filters .tab-all { background: var(--teal); color: white; }
+.catalog-filters .tab-all[aria-pressed=true] { box-shadow: 0 0 0 3px white, 0 0 0 6px var(--teal-deep); }
+.catalog-list {
+  --gap: clamp(12px, 1.8vw, 26px);
+  /* Allow for subpixel rounding so the last card stays on the row. */
+  --card-width: min(270px, calc((100% + var(--gap)) / var(--columns) - var(--gap) - .02px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: clamp(30px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.catalog-list > li {
+  width: var(--card-width);
+  min-width: 0;
+}
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(24px, 3vw, 40px);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-pagination span { min-width: 7em; text-align: center; }
+.catalog-pagination button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--wine);
+  border: 3px solid white;
+  box-shadow: 0 3px 10px #52233926;
+}
+.catalog-pagination button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 3px 3px 0 0;
+  transform: translateX(2px) rotate(-135deg);
+}
+.catalog-pagination button:last-child::before { transform: translateX(-2px) rotate(45deg); }
+.catalog-pagination button:disabled { opacity: .4; cursor: default; }
+.catalog-pagination button:hover:enabled { background: var(--teal); }
+@media (max-width: 44rem) {
+  .catalog-filters .pill { min-width: 0; padding-inline: .85em; }
+  .catalog-list .button { padding-inline: .7em; font-size: 13px; }
+  .catalog-list .product h3 { padding-inline: 2px; }
+}
+@media (max-width: 32rem) {
+  .cafe-tabs.catalog-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-tabs.catalog-filters { max-width: 340px; margin-inline: auto; }
+  .shop-tabs .pill { min-width: 27%; }
+}

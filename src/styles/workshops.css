@@ -32,7 +32,7 @@ main > .workshops-page { padding:0; }
 .workshop-flower:nth-child(2) { --outer:#e6fcf4; --inner:#ffaeca; left:auto; right:0; top:auto; bottom:7%; width:55%; }
 .workshop-flower::before,.workshop-flower::after {
   content:""; position:absolute; inset:0; background:var(--outer); z-index:-1;
-  mask:url('/images/workshops/scalloped-frame.svg') center / contain no-repeat;
+  clip-path:url(#flower);
 }
 .workshop-flower::after { inset:5%; background:var(--inner); }
 .workshop-flower img { width:74%; }

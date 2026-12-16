@@ -5,7 +5,11 @@ main > .blind-page { padding: 0; }
 
 /* Hero */
 .blind-hero { z-index: 1; overflow: hidden; background: #ffe3ea; }
-.blind-blob { position: absolute; left: -.7%; top: calc(var(--header-overlap) + 12px); width: clamp(380px, 51vw, 772px); pointer-events: none; }
+.blind-blob {
+  aspect-ratio: 773 / 853; background: #fffafc;
+  border-radius: 40% 64% 83% 0 / 22% 48% 64% 0;
+  box-shadow: 7px 8px 16px #68223a16;
+  position: absolute; left: -.7%; top: calc(var(--header-overlap) + 12px); width: clamp(380px, 51vw, 772px); pointer-events: none; }
 .blind-hero-inner { position: relative; display: grid; align-items: end; max-width: 1512px; margin: auto; }
 .blind-intro { position: relative; padding: calc(var(--header-overlap) + clamp(60px, 12.4vw, 184px)) 20px clamp(120px, 14.5vw, 220px) clamp(20px, 10.8vw, 164px); }
 .blind-intro h1 { margin: 0; color: var(--pink); font-size: clamp(42px, 6.3vw, 95px); }
@@ -57,7 +61,6 @@ main > .blind-page { padding: 0; }
     width: calc(53 * var(--unit));
   }
   .envelope > :not(.envelope-arch) { z-index: 2; }
-  .blind-booking .torn-edge { background-size: 100% 11px, 100% 21px; }
   .blind-hero-inner {
     grid-template-columns: 43% 57%; align-items: stretch;
     padding-top: var(--header-overlap); min-height: calc(var(--header-overlap) + 41.8 * var(--unit));

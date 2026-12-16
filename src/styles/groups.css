@@ -18,6 +18,26 @@ main > .groups-page { padding: 0; }
 .groups-phone-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(100%, 360px); margin-top: 40px; }
 .groups-phone-photos img { width: 100%; height: auto; }
 
+/* Join the hills with horizontal tangents at every peak and valley.
+   Older browsers retain the shared wave mask. */
+@supports (clip-path: shape(from 0 0, line to 100% 0, line to 0 100%, close)) {
+  .groups-page .edge-wave-top {
+    --hill: clamp(14px, 2.6vw, 44px);
+    mask: none;
+    clip-path: shape(
+      from 0 calc(.55 * var(--hill)),
+      curve to 7% var(--hill) with 2.4% calc(.8 * var(--hill)) / 4.7% var(--hill),
+      curve to 22.5% 0 with 12.5% var(--hill) / 17% 0,
+      smooth to 38% var(--hill) with 32.5% var(--hill),
+      smooth to 53.5% 0 with 48% 0,
+      smooth to 69% var(--hill) with 63.5% var(--hill),
+      smooth to 84.5% 0 with 79% 0,
+      smooth to 100% var(--hill) with 94.5% var(--hill),
+      line to 100% 100%, line to 0 100%, close
+    );
+  }
+}
+
 /* Pick your community */
 .groups-page .groups-communities {
   z-index: 2; margin-top: -60px;

@@ -117,15 +117,15 @@ export default function MugDrawing() {
         <div className="pat pat-checker" style={{ '--c': '#ffffff' }}/>
         <div className="mug-hero-inner">
           <Art w={545} h={550} className="mug-art">
-            <Piece src={img('scallop-green-big')} x={4} y={4} w={534} h={542} className="spin-slow"/>
+            <Piece x={4} y={4} w={534} h={542} className="flower spin-slow" style={{ background: '#9bc5ae' }}/>
             <Piece x={64.7} y={66} w={402.8} h={421.6} className="mug-card"><span/></Piece>
             <Piece src={img('mug-cup')} x={30} y={24.6} w={513} h={513} className="mug-cup"/>
           </Art>
           <div className="mug-intro">
             <h1>Your Mug,<span>Your Rules</span></h1>
             <ol>
-              {[['Pick Your Mug', 'tape-yellow'], ['Paint Your Design Digitally', 'tape-pink'], ['Post it and Tag Us!', 'tape-mint']].map(([text, tape], i) =>
-                <li key={text}><b>{i + 1}</b><span><img src={img(tape)} alt=""/><em>{text}</em></span></li>)}
+              {[['Pick Your Mug', '#fff9d7'], ['Paint Your Design Digitally', '#ffcedc'], ['Post it and Tag Us!', '#d7f2e9']].map(([text, tape], i) =>
+                <li key={text}><b>{i + 1}</b><span style={{ '--tape': tape }}><em>{text}</em></span></li>)}
             </ol>
             <a className="button" href="#draw">Start Designing</a>
           </div>

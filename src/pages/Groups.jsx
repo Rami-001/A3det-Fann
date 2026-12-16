@@ -1,3 +1,4 @@
+import { Waves } from '../components/Patterns';
 import { sitePath } from '../sitePath';
 import React, { useState } from 'react';
 import { Title } from '../components/Layout';
@@ -64,14 +65,14 @@ export default function Groups() {
       </section>
 
       <section id="communities" className="groups-communities edge-wave-top">
-        <div className="pat pat-waves-v" style={{ '--c': '#e0f9ec' }}/>
+        <Waves color="#e0f9ec"/>
         <Title top="Pick your" bottom="Community"/>
         <ul>{groups.map(group => <li key={group[0]} data-reveal>{GroupCard(group)}</li>)}</ul>
       </section>
 
       <section id="create" className="groups-create">
         <div className="pat pat-checker" style={{ '--c': '#bdddcd', '--size': '142px' }}/>
-        <div className="groups-create-lower edge-wave-top"><div className="pat pat-waves-v" style={{ '--c': '#fce1c6' }}/></div>
+        <div className="groups-create-lower edge-wave-top"><Waves color="#fce1c6"/></div>
         <div className="groups-create-head">
           <Polaroid className="groups-print" src={img('photo-l')} alt="Guest holding her finished piece"
             tilt={-4} photoTilt={-9} scale={1.17}/>

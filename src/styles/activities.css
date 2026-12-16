@@ -65,8 +65,12 @@ main > .activities-page { padding:0; }
   outline:4px solid transparent; outline-offset:-4px;
 }
 .activities-page #menu img { width:83%; aspect-ratio:1; object-fit:contain; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .activities-page #menu article.hover-lift:hover { transform: translateY(-6px) scale(1.06); z-index: 2; }
+.activities-page #menu article.hover-lift:is(:hover, :active, :has(:focus-visible)) {
+  transform:translateY(-6px) scale(1.10);
+  z-index:2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .activities-page #menu article.hover-lift:is(:hover, :active, :has(:focus-visible)) { transform:scale(1.08); }
 }
 .activities-page #menu img:is([src$="mini-canvas.webp"],[src$="clay-boxes.webp"]) { scale:1.18; translate:0 3.54%; }
 .activities-page #menu em {
@@ -89,7 +93,7 @@ main > .activities-page { padding:0; }
 .activities-page .steps {
   --scallop-width:clamp(18px,2.75vw,60px);
   position:relative; padding:5.6vw 4.75vw 12vw;
-  background:#ddf2ea url('/images/activities/mint-waves.webp') 0 0 / 8.2vw 29vw repeat;
+  isolation:isolate; background:#ddf2ea;
 }
 .activities-page .steps::before {
   content:""; position:absolute; inset:auto 0 calc(100% - 1px);
@@ -106,6 +110,27 @@ main > .activities-page { padding:0; }
   mask-composite:intersect;
 }
 .activities-page .steps article:nth-child(2) { transform:translateY(-1.8vw); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Keep the centre ticket's stagger independent of its hover movement. */
+  .activities-page .steps article {
+    transition: translate .38s var(--ease-pop), scale .38s var(--ease-pop), rotate .38s ease;
+  }
+  .activities-page .steps article:hover {
+    translate: 0 -10px;
+    scale: 1.055;
+    rotate: -1.5deg;
+  }
+  .activities-page .steps article:nth-child(2):hover { rotate: 1.5deg; }
+  .activities-page .steps h3 span { transition: transform .4s var(--ease-pop); }
+  .activities-page .steps article:hover h3 span { transform: scale(1.12) rotate(-6deg); }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .activities-page .steps article:hover {
+    scale: 1.035;
+    box-shadow: inset 0 0 0 3px #106d6e55;
+  }
+}
 .activities-page .steps h3 { display:flex; align-items:center; gap:.55em; margin:0 0 .8em; font-size:clamp(17px,2.5vw,60px); }
 .activities-page .steps h3 span { font-size:1.8em; }
 .activities-page .steps p { border-top:1px dashed var(--wine); padding-top:1.5vw; margin:0; font-size:clamp(13px,1.63vw,36px); }
@@ -140,7 +165,7 @@ main > .activities-page { padding:0; }
   .activities-page #menu h3 { font-size:1.05rem; }
   .activities-page #menu article p { font-size:.8125rem; }
   .activities-page #menu article .button { font-size:.8125rem; padding-inline:.9em; }
-  .activities-page .steps { padding:2rem 8vw 3rem; background-size:16vw 58vw; }
+  .activities-page .steps { padding:2rem 8vw 3rem; }
   .activities-page .steps article { --notch:12px; padding:1rem 1.5rem; border-radius:1rem; }
   .activities-page .steps article:nth-child(2) { transform:none; }
   .activities-page .steps > div { gap:.8rem; }

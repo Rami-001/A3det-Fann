@@ -1,3 +1,4 @@
+import { Waves } from '../components/Patterns';
 import { sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
@@ -7,14 +8,14 @@ import '../styles/about.css';
 const img = name => sitePath('/images/about/' + name + '.webp');
 
 const offers = [
-  ['Personalized Mugs', 'scallop-mint-md'],
-  ['Mirrors', 'scallop-pink-md'],
-  ['Accessories', 'scallop-pinklight-md'],
-  ['Gift Boxes', 'scallop-yellow-md'],
+  ['Personalized Mugs', '#c1ded0'],
+  ['Mirrors', '#ffb4c9'],
+  ['Accessories', '#ffdce6'],
+  ['Gift Boxes', '#fff6be'],
 ];
 
-function ValueCard({ top, bottom, text, tilt }) {
-  return <div className="about-value hover-straighten" style={{ '--r': tilt + 'deg' }} data-reveal>
+function ValueCard({ top, bottom, text }) {
+  return <div className="about-value" data-reveal>
     <h2>{top}<br/>{bottom}</h2>
     <p>{text}</p>
   </div>;
@@ -24,7 +25,7 @@ export default function About() {
   return (
     <div className="about-page">
       <section className="about-hero">
-        <div className="pat pat-waves-h" style={{ '--c': '#c7e6d5' }}/>
+        <Waves horizontal color="#c7e6d5"/>
         <div className="about-hero-inner">
           <div className="about-intro">
             <img className="about-badge hover-wiggle" style={{ '--r': '-8deg' }} src={img('heart-badge')} alt=""/>
@@ -55,15 +56,15 @@ export default function About() {
         </div>
       </section>
 
-      <div className="about-strip" aria-hidden="true" style={{ backgroundImage: `url(${img('strip-pink')})` }}/>
+      <div className="about-strip" aria-hidden="true"/>
       <section className="about-values">
         <div className="about-mission">
-          <div className="pat pat-waves-v" style={{ '--c': '#fce1c6' }}/>
-          <ValueCard top="Our" bottom="Mission" tilt={-1.5} text="To create unique, high-quality personalized gifts that bring joy and connection."/>
+          <Waves color="#fce1c6"/>
+          <ValueCard top="Our" bottom="Mission" text="To create unique, high-quality personalized gifts that bring joy and connection."/>
         </div>
         <div className="about-vision">
-          <div className="pat pat-waves-v" style={{ '--c': '#fbccdf' }}/>
-          <ValueCard top="Our" bottom="Vision" tilt={-1} text="To be the go-to destination for creative and meaningful gifting in Lebanon and beyond."/>
+          <Waves color="#fbccdf"/>
+          <ValueCard top="Our" bottom="Vision" text="To be the go-to destination for creative and meaningful gifting in Lebanon and beyond."/>
         </div>
       </section>
 
@@ -71,11 +72,10 @@ export default function About() {
         <div className="pat pat-gingham" style={{ '--c': '#9bc5ae42' }}/>
         <Title top="What" bottom="We Offer"/>
         <ul>
-          {offers.map(([label, scallop], i) =>
+          {offers.map(([label, color], i) =>
             <li key={label} data-reveal style={{ transitionDelay: i * 80 + 'ms' }}>
               <div className="about-offer-badge pop-parent">
-                <img src={img('circle-cream')} alt=""/>
-                <img className="spin-slow" src={img(scallop)} alt=""/>
+                <i aria-hidden="true" className="flower spin-slow" style={{ background: color }}/>
                 <span>{label}</span>
               </div>
             </li>)}

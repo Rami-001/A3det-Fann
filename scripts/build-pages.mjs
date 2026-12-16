@@ -6,7 +6,7 @@ const base = process.argv[2] || '/';
 await build({ base, build: { copyPublicDir: false } });
 
 for (const route of [
-  'activities', 'workshops', 'cafe', 'shop', 'groups', 'about',
+  'checkout', 'activities', 'workshops', 'cafe', 'shop', 'groups', 'about',
   'contact', 'blind-date', 'mug-drawing', 'booking', 'booking/confirmed',
 ]) {
   await mkdir(`dist/${route}`, { recursive: true });
@@ -15,14 +15,14 @@ for (const route of [
 
 // Publish the graphics used by the site. Design references stay in the source repository.
 const images = [
-  'brand/logo.svg', 'brand/favicon.png', 'activities/originals', 'activities/mint-waves.webp',
-  'home/originals', 'home/scalloped-backing.webp', 'shared/gallery-button.svg',
-  'workshops/originals', 'workshops/scalloped-frame.svg',
-  'shared/patterns', 'shared/paper-edge.webp', 'cafe', 'shop', 'groups', 'about',
-  'shared/coaster-heart-half.webp', 'shared/torn-white.webp', 'shared/torn-pink.webp',
-  'contact', 'blind-date', 'mug-drawing', 'booking',
+  'brand/logo.svg', 'brand/favicon.png', 'activities/originals', 'home/originals',
+  'workshops/originals', 'shared/coaster-heart-half.webp', 'shop/products',
+  'cafe', 'groups', 'about', 'contact', 'blind-date', 'mug-drawing', 'booking',
 ];
 for (const image of images) {
-  await cp(`public/images/${image}`, `dist/images/${image}`, { recursive: true });
+  await cp(`public/images/${image}`, `dist/images/${image}`, {
+    recursive: true,
+    filter: source => !/(?:^|[\\/])(?:scallop-.*|circle-cream|strip-pink|tape-.*|blob-hero)\.webp$/.test(source),
+  });
 }
 await writeFile('dist/.nojekyll', '');

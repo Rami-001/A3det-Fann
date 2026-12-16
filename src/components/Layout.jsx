@@ -1,6 +1,8 @@
 import { sitePath, currentPage } from '../sitePath';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from './CartContext';
+import OrderTotal from './OrderTotal';
+import { instagram, tiktok, whatsapp } from '../social';
 
 const links = [
   ['Activities', '/activities'], ['Workshops', '/workshops'], ['Café', '/cafe'],
@@ -25,14 +27,6 @@ export function Header() {
     mobile.addEventListener('change', closeOnDesktop);
     return () => mobile.removeEventListener('change', closeOnDesktop);
   }, []);
-  const orderMessage = [
-    'Hello, I would like to confirm this order:',
-    ...cart.items.map(item =>
-      `- ${item.category || 'Shop'}: ${item.quantity} x ${item.name} ($${item.price} each; $${item.quantity * item.price} total)`
-    ),
-    `Subtotal: $${cart.subtotal}`,
-    'Please confirm my order.',
-  ].join('\n');
   const link = ([label, url]) => <a key={label} href={sitePath(url)}
     aria-current={currentPage === url ? 'page' : undefined}>{label}</a>;
   return <header className="site-header">
@@ -84,12 +78,8 @@ export function Header() {
               </button>
             </li>)}
           </ul>
-          <p className="cart-subtotal"><strong>Subtotal</strong><strong>${cart.subtotal}</strong></p>
-          <a className="button cart-whatsapp"
-            href={`https://api.whatsapp.com/send?phone=96170284871&text=${encodeURIComponent(orderMessage)}`}
-            target="_blank" rel="noopener noreferrer">
-            Confirm Order on WhatsApp
-          </a>
+          <OrderTotal/>
+          <a className="button cart-checkout" href={sitePath('/checkout')}>Checkout</a>
         </>}
     </dialog>
   </header>;
@@ -137,7 +127,26 @@ export function Footer() {
     <BackToTop/>
     <div className="footer-brand">
       <Brand/>
-      <ul>{['Instagram', 'TikTok', 'WhatsApp'].map(name => <li key={name}>{name}</li>)}</ul>
+      <ul className="social-links">
+        <li><a href={instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6"/>
+            <circle cx="12" cy="12" r="4.6"/>
+            <circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/>
+          </svg>
+        </a></li>
+        <li><a href={tiktok} aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 1.5h3.6c.3 3.2 2.1 5.1 5.3 5.4v3.7a9.3 9.3 0 0 1-5.3-1.7v7a6.9 6.9 0 1 1-6.9-6.9l1.1.1v3.8a3.2 3.2 0 1 0 2.2 3z"/>
+          </svg>
+        </a></li>
+        <li><a href={whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill="none" stroke="currentColor" strokeWidth="1.9" d="M2 22l1.5-5.2a10 10 0 1 1 3.8 3.9Z"/>
+            <path d="M8.5 6.7c-.5 0-1.8 1.3-1.8 2.8 0 2.8 4 7.3 8 7.9 1.1.2 2.8-.6 3-2.1l.1-.7-3.3-1.6-1.3 1.5a8.2 8.2 0 0 1-3.7-3.3l1.1-1.6-1.2-2.9Z"/>
+          </svg>
+        </a></li>
+      </ul>
     </div>
     {footerGroups.map(([title, items]) => <div key={title}>
       <strong>{title}</strong>
@@ -162,7 +171,7 @@ export function Footer() {
       <h3>What can I make?</h3>
       <p>Explore <a href={sitePath('/activities#menu')}>Today’s Menu</a> for projects like mosaic trays and painted mugs.</p>
       <h3>How do I order?</h3>
-      <p>Add items from the <a href={sitePath('/shop')}>shop</a> to your cart, review them, then confirm your order on WhatsApp.</p>
+      <p>Add items from the <a href={sitePath('/shop')}>shop</a> to your cart, review them, then open Checkout to try a cash or online demo order.</p>
       <form method="dialog"><button>Close</button></form>
     </dialog>
   </footer>;
