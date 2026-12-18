@@ -50,10 +50,16 @@ export function Header() {
       <nav id="studio-links" aria-label="Studio">{links.slice(4).map(link)}</nav>
       <div className="header-buttons">
         <a className="button" href={sitePath('/activities#menu')}>Book Now</a>
-        <button className="button header-cart" type="button" aria-haspopup="dialog"
+        <button className="header-cart" type="button" aria-haspopup="dialog"
           aria-label={`Cart, ${cart.itemCount} ${cart.itemCount === 1 ? 'item' : 'items'}`}
           onClick={() => cartDialog.current?.showModal()}>
-          Cart ({cart.itemCount})
+          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 3h3l2.6 12a2 2 0 0 0 2 1.5H18a2 2 0 0 0 2-1.5l2-8H6"/>
+            <circle cx="10" cy="20.5" r="1" fill="currentColor"/>
+            <circle cx="18" cy="20.5" r="1" fill="currentColor"/>
+          </svg>
+          <span aria-hidden="true">{cart.itemCount}</span>
         </button>
       </div>
     </div>
@@ -161,7 +167,7 @@ export function Footer() {
       <nav className="footer-actions" aria-label="Start making something">
         <a className="button footer-action footer-action--pink" href={sitePath('/blind-date')}>Blind Date</a>
         <a className="button footer-action footer-action--teal" href={sitePath('/mug-drawing')}>Design Your Mug</a>
-        <a className="button footer-action footer-action--cream" href={sitePath('/workshops')}>Book a Workshop</a>
+        <a className="button footer-action footer-action--cream" href={sitePath('/booking')}>Book a Workshop</a>
       </nav>
     </div>
     <dialog id="faq" aria-labelledby="faq-title">

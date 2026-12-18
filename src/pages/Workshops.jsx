@@ -1,4 +1,4 @@
-import { sitePath } from '../sitePath';
+import { bookingPath, sitePath } from '../sitePath';
 import { Polaroid } from '../components/Polaroid';
 import React from 'react';
 import { Title } from '../components/Layout';
@@ -17,9 +17,6 @@ function WorkshopImage({ name, alt = '', eager = false }) {
   return <img src={sitePath(`/images/workshops/originals/${name}.webp`)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>;
 }
 
-function bookSeat() {
-  document.getElementById('booking').showModal();
-}
 
 export default function Workshops() {
   return (
@@ -48,7 +45,7 @@ export default function Workshops() {
           <h3>December 2nd</h3>
           <p>Make your own bracelet or keychain, bead by bead, with someone by your side the whole way.</p>
           <ul>{benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
-          <button className="workshop-scalloped" onClick={bookSeat}>Book Now</button>
+          <button className="workshop-scalloped" onClick={() => location.assign(bookingPath())}>Book Now</button>
         </div>
       </section>
 
@@ -59,7 +56,7 @@ export default function Workshops() {
             <WorkshopImage name={image}/>
             <h3>{name}</h3>
             <div className="workshop-row-actions">
-              <button className="workshop-scalloped" onClick={bookSeat}>Book Seat</button>
+              <button className="workshop-scalloped" onClick={() => location.assign(bookingPath(name))}>Book Seat</button>
               <details>
                 <summary>More Info</summary>
                 <p>{name} workshop</p>

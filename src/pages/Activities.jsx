@@ -1,5 +1,5 @@
 import { Waves } from '../components/Patterns';
-import { sitePath } from '../sitePath';
+import { bookingPath, sitePath } from '../sitePath';
 import React from 'react';
 import { Title } from '../components/Layout';
 import '../styles/activities.css';
@@ -32,9 +32,6 @@ function FramedPhoto({ name }) {
   </div>;
 }
 
-function openBooking() {
-  document.getElementById('booking').showModal();
-}
 
 export default function Activities() {
   React.useEffect(() => {
@@ -52,7 +49,7 @@ export default function Activities() {
           <h1>Activities<span>to Try</span></h1>
           <p>Pick what you feel like making, grab a seat and we bring everything to your table.</p>
           <div className="activity-actions">
-            <button className="scalloped" onClick={openBooking}>Book Table</button>
+            <button className="scalloped" onClick={() => location.assign(bookingPath('Table'))}>Book Table</button>
             <a className="button light" href="#how">How it Works</a>
           </div>
         </div>
@@ -73,7 +70,7 @@ export default function Activities() {
                 <em>{tag}</em>
                 <h3><span>{first}</span> {last}</h3>
                 <p>{description}</p>
-                <button className="scalloped" onClick={openBooking}>Book Activity</button>
+                <button className="scalloped" onClick={() => location.assign(bookingPath(name))}>Book Activity</button>
               </article>
             );
           })}

@@ -121,7 +121,20 @@ dialog { border:0; border-radius:1em; padding:2em; color:var(--wine); }
 .site-header [aria-current=page] { color:#ffacc7; font-family:"Rowdies","Arial Black",sans-serif; }
 #explore-links { grid-area:explore; }
 .header-end { grid-area:end; display:flex; align-items:center; justify-content:flex-end; gap:2vw; }
-.header-buttons { display:flex; align-items:center; gap:clamp(.4rem,1vw,.8rem); }
+.header-buttons { display:flex; align-items:center; padding-right:calc(var(--cart-size) + 12px); }
+.site-header { --cart-size:clamp(44px,3.5vw,56px); }
+.header-cart {
+  position:fixed; z-index:2; top:max(10px,env(safe-area-inset-top)); right:clamp(12px,2vw,32px);
+  display:grid; place-items:center; width:var(--cart-size); height:var(--cart-size);
+  padding:0; border-radius:50%; background:var(--wine); color:white;
+  box-shadow:0 4px 12px #571a3433; transition:background .2s;
+}
+.header-cart:hover { background:var(--teal); }
+.header-cart span {
+  position:absolute; top:-4px; right:-5px; min-width:21px; padding:0 4px;
+  border:2px solid white; border-radius:1em; background:var(--pink); color:#602139;
+  font:700 12px/17px system-ui;
+}
 .header-buttons .button {
   white-space:nowrap; font-size:clamp(.875rem,1.15vw,1.2rem); background:var(--wine);
   padding:.62em 1.15em; align-content:center;
@@ -598,7 +611,7 @@ dialog { max-width:min(26rem,calc(100% - 2rem)); max-height:90dvh; }
     gap:.625rem;
   }
   .header-end { display:contents; }
-  .header-buttons { grid-area:book; justify-self:end; }
+  .header-buttons { grid-area:book; justify-self:end; padding-right:48px; }
   .header-buttons .button {
     min-height:44px; padding:0 .7em; font-size:clamp(.65rem,2.8vw,.75rem);
     background:transparent;

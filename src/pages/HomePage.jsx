@@ -1,5 +1,5 @@
 import { Waves } from '../components/Patterns';
-import { sitePath } from '../sitePath';
+import { bookingPath, sitePath } from '../sitePath';
 import { Polaroid } from '../components/Polaroid';
 import React, { useEffect, useRef, useState } from 'react';
 import { Title } from '../components/Layout';
@@ -112,7 +112,7 @@ return <div className="home-page"><section id="about" className="hero pink split
     <HomeImage name="iced-matcha" width={909} height={1184} alt="Iced matcha"/>
     <HomeImage name="iced-latte" width={671} height={1124} alt="Iced latte"/>
   </div><article id="drink-menu"><em>The drink list</em><h3>Favorites</h3>{['Iced Latte','Matcha','Iced Cappuccino','Hot Chocolate','Lemonade','Espresso'].map((v,i)=><p key={v}><span>{v}</span><span>${[4,5,4,3,4,2][i]}</span></p>)}<a className="button" href={sitePath('/cafe')}>Check Menu</a></article></div></section>
-  <section className="yellow home-workshops"><Title top="Join Recent" bottom="Workshops"/><div className="cards">{['Beading & Keychains','Tatreez Embroidery','Candle Making'].map((name,i)=><article key={name} className="home-workshop"><em>{["all levels","Thread by thread","Smells so good"][i]}</em><HomeImage name="workshop" alt=""/><h3>{name}</h3><p className="workshop-description">{["Make your own bracelet or keychain, bead by bead.","Learn cross-stitch patterns passed down through generations.","Pour, scent and decorate a candle to light at home."][i]}</p><p>{['December 4th','December 12th','January 3rd'][i]}</p><a className="button" href={sitePath('/workshops')}>Book Seat</a></article>)}</div></section>
+  <section className="yellow home-workshops"><Title top="Join Recent" bottom="Workshops"/><div className="cards">{['Beading & Keychains','Tatreez Embroidery','Candle Making'].map((name,i)=><article key={name} className="home-workshop"><em>{["all levels","Thread by thread","Smells so good"][i]}</em><HomeImage name="workshop" alt=""/><h3>{name}</h3><p className="workshop-description">{["Make your own bracelet or keychain, bead by bead.","Learn cross-stitch patterns passed down through generations.","Pour, scent and decorate a candle to light at home."][i]}</p><p>{['December 4th','December 12th','January 3rd'][i]}</p><a className="button" href={bookingPath(name)}>Book Seat</a></article>)}</div></section>
   <section className="feature grid-paper home-blind"><i className="torn-edge" aria-hidden="true"/><div><Title top="Blind" bottom="Date"/><p>You never know what you’ll fall in love with.<br/>Let fate pick your next favorite.</p><a className="button" href={sitePath('/blind-date')}>Pick Date</a></div>
     <img className="home-blind-heart hover-wiggle" src={sitePath('/images/shared/coaster-heart-half.webp')} alt=""/>
     <img className="home-blind-heart is-small hover-wiggle" src={sitePath('/images/shared/coaster-heart-half.webp')} alt=""/><figure><HomeImage name="blind-date" width={1333} height={1203} alt="Pink envelope with illustrated cupids"/><span>From: Fate</span><span>To: you</span></figure></section>

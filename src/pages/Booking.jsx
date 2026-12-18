@@ -8,7 +8,8 @@ import '../styles/booking.css';
 
 const img = name => sitePath('/images/booking/' + name + '.webp');
 const times = ['12:00 pm', '2:00 pm', '4:00 pm'];
-const WORKSHOP = 'Beading & Keychains';
+const WORKSHOP = new URLSearchParams(location.search).get('workshop')?.trim().slice(0, 60) || 'Beading & Keychains';
+const splitAt = WORKSHOP.lastIndexOf(' ');
 const MAX_SEATS = 8;
 
 export default function Booking() {
@@ -21,12 +22,12 @@ export default function Booking() {
     location.assign(sitePath('/booking/confirmed?' + booked));
   }
   return (
-    <div className="booking-page">
+    <div className="booking-page reservation">
       <section className="booking-hero">
         <div className="pat pat-checker" style={{ '--c': '#fce1c6' }}/>
         <div className="booking-hero-inner">
-          <img className="booking-plate spin-slow" src={img('scallop')} alt=""/>
-          <div className="booking-title"><h1>Beading &amp;<span>Keychains</span></h1></div>
+          <img className="booking-plate" src={img('scallop')} alt=""/>
+          <div className="booking-title"><h1>{splitAt < 0 ? WORKSHOP : <>{WORKSHOP.slice(0, splitAt)}<span>{WORKSHOP.slice(splitAt + 1)}</span></>}</h1></div>
           <Polaroid className="booking-print" src={img('photo')} alt="Two friends at a beading workshop"
             tilt={4} photoTilt={4} scale={1.1} eager/>
         </div>

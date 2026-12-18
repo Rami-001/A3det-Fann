@@ -37,5 +37,5 @@ const titles = {
 const Page = pages[currentPage] || HomePage;
 // Each page gets its own browser tab title, e.g. "Café Menu · A3det Fann"
 if (titles[currentPage]) document.title = `${titles[currentPage]} · A3det Fann`;
-createRoot(document.getElementById('root')).render(<CartProvider><ShapeDefinitions/><Header/><main><Page/></main><Footer/><dialog id="booking"><h3>Book a seat</h3><p>Online reservations are coming soon.</p><form method="dialog"><button>Close</button></form></dialog></CartProvider>);
+createRoot(document.getElementById('root')).render(<CartProvider><ShapeDefinitions/><Header/><main><Page/></main><Footer/></CartProvider>);
 startReveal();
