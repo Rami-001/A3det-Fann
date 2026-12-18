@@ -55,7 +55,7 @@ main > .activities-page { padding:0; }
 .activities-page #menu .cards {
   width:min(92%,max(70.6%,52rem)); max-width:100rem;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
-  gap:clamp(1rem,2vw,2rem) clamp(1rem,1.6vw,2rem);
+  gap:clamp(2rem,3.5vw,4rem) calc(clamp(1rem,1.6vw,2rem) + var(--menu-gap-extra, 0px));
 }
 @media(min-width:1000px) {
   .activities-page #menu .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -144,7 +144,15 @@ main > .activities-page { padding:0; }
   .activity-intro h1 { font-size:calc(6.35 * var(--content-unit)); }
   .activity-intro p { font-size:max(.9375rem,calc(1.4 * var(--content-unit))); }
   .activities-page .activity-hero { min-height:min(47vw,38rem); padding-block:min(14vw,11.2rem) min(7vw,5.6rem); }
-  .activities-page #menu .cards { width:min(92%,max(calc(70.6 * var(--content-unit)),52rem)); }
+  .activities-page #menu .cards {
+    /* Expand the grid by the extra space between columns, keeping card widths intact. */
+    --menu-gap-extra:clamp(8px,2vw,32px);
+    width:calc(min(92%,max(70.6 * var(--content-unit),52rem)) + 2 * var(--menu-gap-extra));
+  }
+}
+/* Two columns until three 14rem cards and two 1rem gaps fit. */
+@media (701px <= width < calc(44rem / .92)) {
+  .activities-page #menu .cards { width:94%; }
 }
 
 @media(max-width:700px) {
@@ -159,7 +167,7 @@ main > .activities-page { padding:0; }
   .activity-collage-right > img { left:15%; }
   .activities-page #menu { padding:1.7rem 0 3rem; }
   .activities-page #menu h2 { margin-bottom:1rem; }
-  .activities-page #menu .cards { width:92%; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .activities-page #menu .cards { width:94%; gap:1.5rem calc(.75rem + 2vw); grid-template-columns:repeat(2,minmax(0,1fr)); }
   .activities-page #menu article { padding:1rem .6rem; border-radius:1rem; }
   .activities-page #menu img { max-width:9rem; }
   .activities-page #menu h3 { font-size:1.05rem; }
